@@ -1,0 +1,32 @@
+pattern,parent_company
+# Regex matched against employer_key (upper case, legal suffixes removed). First match wins.
+# This is a starter list: run the "top unmapped employers" query in README and keep adding rows.
+^(AMAZON|A2Z DEVELOPMENT CENTER)( |$),Amazon
+^GOOGLE( |$),Google
+^(META PLATFORMS|FACEBOOK)( |$),Meta
+^MICROSOFT( |$),Microsoft
+^LINKEDIN( |$),LinkedIn
+^APPLE$,Apple
+^NVIDIA( |$),NVIDIA
+^ORACLE$|^ORACLE (AMERICA|FINANCIAL SERVICES)( |$),Oracle
+^SALESFORCE( |$),Salesforce
+^INTEL( |$),Intel
+^(CISCO SYSTEMS|CISCO)( |$),Cisco
+^QUALCOMM( |$),Qualcomm
+^ADOBE$|^ADOBE SYSTEMS( |$),Adobe
+^IBM( |$)|^INTERNATIONAL BUSINESS MACHINES( |$),IBM
+^(BYTEDANCE|TIKTOK)( |$),ByteDance
+^UBER TECHNOLOGIES( |$),Uber
+^(WALMART|WAL MART)( |$),Walmart
+^TESLA( |$),Tesla
+^(JPMORGAN|JP MORGAN)( |$),JPMorgan Chase
+^GOLDMAN SACHS( |$),Goldman Sachs
+^CAPITAL ONE( |$),Capital One
+^TATA CONSULTANCY SERVICES( |$),Tata Consultancy Services
+^COGNIZANT( |$),Cognizant
+^INFOSYS( |$),Infosys
+^(HCL AMERICA|HCL TECHNOLOGIES)( |$),HCLTech
+^WIPRO( |$),Wipro
+^ACCENTURE( |$),Accenture
+^DELOITTE( |$),Deloitte
+^(ERNST AND YOUNG|EY)( |$),EY

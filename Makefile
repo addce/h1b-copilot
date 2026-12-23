@@ -1,0 +1,58 @@
+-include .env
+export
+
+POSTGRES_USER ?= h1b
+POSTGRES_DB   ?= h1b
+PY            ?= python3
+
+# By default psql runs inside the db container (no local Postgres install needed).
+# To use your own psql instead:  make load PSQL='psql "$$DATABASE_URL" -v ON_ERROR_STOP=1' SQL_DIR=db
+PSQL    ?= docker compose exec -T db psql -v ON_ERROR_STOP=1 -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+SQL_DIR ?= /db
+
+RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
+
+.PHONY: help install db schema transform load roles load-data test psql reset
+
+help:
+	@echo "make install    install Python dependencies"
+	@echo "make load-data  start Postgres, create schema, clean data/raw/* and load it"
+	@echo "make test       run unit tests"
+	@echo "make psql       open a SQL shell"
+	@echo "make reset      delete the database volume (all loaded data)"
+
+install:
+	$(PY) -m pip install -r requirements.txt
+
+db:
+	docker compose up -d --wait db
+
+schema:
+	$(PSQL) -f $(SQL_DIR)/01_schema.sql
+	$(PSQL) -f $(SQL_DIR)/02_views.sql
+
+transform:
+	@test -n "$(RAW_FILES)" || (echo "No files in data/raw/. Download the LCA disclosure .xlsx first (see README)."; exit 1)
+	$(PY) -m etl.transform $(RAW_FILES) --out-dir data/clean
+
+load:
+	@for f in data/clean/*.clean.csv; do \
+		echo "loading $$f"; \
+		$(PSQL) -f $(SQL_DIR)/load.sql < "$$f" || exit 1; \
+	done
+	$(PSQL) -f $(SQL_DIR)/refresh.sql
+
+roles:
+	@test -n "$(AGENT_RO_PASSWORD)" || (echo "Set AGENT_RO_PASSWORD in .env"; exit 1)
+	@$(PSQL) -v ro_password="$(AGENT_RO_PASSWORD)" -f $(SQL_DIR)/03_readonly_role.sql
+
+load-data: db schema transform load roles
+
+test:
+	$(PY) -m pytest -q
+
+psql:
+	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+
+reset:
+	docker compose down -v

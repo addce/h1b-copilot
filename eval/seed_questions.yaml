@@ -1,0 +1,81 @@
+# Golden set seed for the text-to-SQL agent (week 5 grows this to 50-100).
+# Week 1 task: write 15 more yourself, run every SQL, and paste the real result into `expected`.
+# Rule of thumb: mix easy lookups, aggregations, rankings with thresholds, and questions with traps
+# (company aliases, wage units, "certified" vs all statuses).
+# Grading later compares result sets, not SQL text, so any correct SQL is fine.
+
+- id: q001
+  question: "In FY2025, which 10 companies filed the most certified H-1B LCAs for Software Developers in Seattle?"
+  sql: |
+    SELECT company, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2025
+      AND soc_code = '15-1252'
+      AND worksite_state = 'WA' AND worksite_city = 'Seattle'
+    GROUP BY company
+    ORDER BY lca_count DESC, company
+    LIMIT 10;
+  expected: null   # fill in after running
+  notes: "Trap: city casing; 'Software Developers' maps to SOC 15-1252."
+
+- id: q002
+  question: "What was the median yearly offered wage for Software Developers in California in FY2025, by prevailing wage level?"
+  sql: |
+    SELECT pw_wage_level,
+           count(*) AS lca_count,
+           round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2025
+      AND soc_code = '15-1252'
+      AND worksite_state = 'CA'
+      AND wage_flag = 'ok'
+      AND pw_wage_level IS NOT NULL
+    GROUP BY pw_wage_level
+    ORDER BY pw_wage_level;
+  expected: null
+  notes: "Trap: must use wage_annual_from (not wage_from) and filter wage_flag = 'ok'."
+
+- id: q003
+  question: "How many certified H-1B LCAs did Amazon file in FY2024 and FY2025?"
+  sql: |
+    SELECT fiscal_year, lca_count
+    FROM employer_year_stats
+    WHERE company = 'Amazon' AND fiscal_year IN (2024, 2025)
+    ORDER BY fiscal_year;
+  expected: null
+  notes: "Trap: Amazon files under several legal entities; parent_company groups them."
+
+- id: q004
+  question: "Among companies with at least 50 certified H-1B LCAs for Software Developers in FY2025, which 10 had the highest share at wage level III or above?"
+  sql: |
+    SELECT company,
+           count(*) AS lca_count,
+           round(avg((pw_wage_level >= 3)::int)::numeric, 3) AS share_level_3_plus
+    FROM h1b_filings
+    WHERE fiscal_year = 2025
+      AND soc_code = '15-1252'
+      AND pw_wage_level IS NOT NULL
+    GROUP BY company
+    HAVING count(*) >= 50
+    ORDER BY share_level_3_plus DESC, lca_count DESC
+    LIMIT 10;
+  expected: null
+  notes: "Relevant to the FY2027 weighted lottery: higher level = more lottery entries. Level II+ was too common (many ties at 100%), so this uses III+."
+
+- id: q005
+  question: "Which 10 Texas cities had the highest median offered wage for Data Scientists in FY2025 (at least 20 LCAs)?"
+  sql: |
+    SELECT worksite_city,
+           count(*) AS lca_count,
+           round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2025
+      AND soc_code = '15-2051'
+      AND worksite_state = 'TX'
+      AND wage_flag = 'ok'
+    GROUP BY worksite_city
+    HAVING count(*) >= 20
+    ORDER BY median_wage DESC
+    LIMIT 10;
+  expected: null
+  notes: "Data Scientists = SOC 15-2051."

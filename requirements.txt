@@ -1,0 +1,4 @@
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1   # streams .xlsx in read-only mode, so memory stays low on 700k-row files
+pytest>=8
