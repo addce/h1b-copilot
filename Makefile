@@ -3,7 +3,7 @@ export
 
 POSTGRES_USER ?= h1b
 POSTGRES_DB   ?= h1b
-PY            ?= python3
+PY ?= $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3)
 
 # By default psql runs inside the db container (no local Postgres install needed).
 # To use your own psql instead:  make load PSQL='psql "$$DATABASE_URL" -v ON_ERROR_STOP=1' SQL_DIR=db

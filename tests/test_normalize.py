@@ -164,3 +164,9 @@ def test_fiscal_year_from_date():
 def test_capgemini_alias():
     rules = N.load_alias_rules(ALIASES)
     assert N.parent_company("CAPGEMINI AMERICA", rules) == "Capgemini"
+    
+
+def test_citi_alias():
+    rules = N.load_alias_rules(ALIASES)
+    assert N.parent_company("CITIBANK", rules) == "Citi"
+    assert N.parent_company("CITIUSTECH", rules) is None

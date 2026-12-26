@@ -31,3 +31,4 @@ pattern,parent_company
 ^DELOITTE( |$),Deloitte
 ^(ERNST AND YOUNG|EY)( |$),EY
 ^CAPGEMINI( |$),Capgemini
+^(CITIBANK|CITIGROUP)( |$),Citi
