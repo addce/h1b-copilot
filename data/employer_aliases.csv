@@ -30,3 +30,4 @@ pattern,parent_company
 ^ACCENTURE( |$),Accenture
 ^DELOITTE( |$),Deloitte
 ^(ERNST AND YOUNG|EY)( |$),EY
+^CAPGEMINI( |$),Capgemini

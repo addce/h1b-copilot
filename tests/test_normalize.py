@@ -159,3 +159,8 @@ def test_fiscal_year_from_date():
     assert N.fiscal_year_from_date(dt.date(2024, 9, 30)) == 2024
     assert N.fiscal_year_from_date(dt.date(2024, 10, 1)) == 2025
     assert N.fiscal_year_from_date(None) is None
+
+
+def test_capgemini_alias():
+    rules = N.load_alias_rules(ALIASES)
+    assert N.parent_company("CAPGEMINI AMERICA", rules) == "Capgemini"
