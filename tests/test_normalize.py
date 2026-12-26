@@ -170,3 +170,15 @@ def test_citi_alias():
     rules = N.load_alias_rules(ALIASES)
     assert N.parent_company("CITIBANK", rules) == "Citi"
     assert N.parent_company("CITIUSTECH", rules) is None
+
+
+
+def test_more_aliases():
+    rules = N.load_alias_rules(ALIASES)
+    assert N.parent_company("PWC US TAX", rules) == "PwC"
+    assert N.parent_company("MORGAN STANLEY BANK", rules) == "Morgan Stanley"
+    assert N.parent_company("MORGAN STATE UNIVERSITY", rules) is None
+    assert N.parent_company("FORD MOTOR CREDIT", rules) == "Ford"
+    assert N.parent_company("FORDHAM UNIVERSITY", rules) is None
+    assert N.parent_company("VISA USA", rules) == "Visa"
+    assert N.parent_company("VISAM TECHNOLOGIES", rules) is None
