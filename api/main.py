@@ -1,21 +1,25 @@
-"""HTTP API around the agent.
+"""HTTP API around the agent. It also serves the web page.
 
-    make api      then open http://localhost:8000/docs
+    make web      build the page once (needs Node.js)
+    make api      then open http://localhost:8000 (the page) or http://localhost:8000/docs (the API)
 """
 from __future__ import annotations
 
 import logging
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agent.db import run_query
 from agent.graph import build_graph, make_llm
 
 log = logging.getLogger("uvicorn.error")
+WEB_DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
 
 
 class Question(BaseModel):
@@ -33,7 +37,7 @@ class Answer(BaseModel):
     seconds: float
 
 
-def create_app(graph=None) -> FastAPI:
+def create_app(graph=None, web_dist: Path = WEB_DIST) -> FastAPI:
     """The tests pass in a fake graph. Otherwise the real one is built once, at startup."""
 
     @asynccontextmanager
@@ -75,6 +79,12 @@ def create_app(graph=None) -> FastAPI:
             attempts=state["attempts"],
             seconds=round(time.monotonic() - started, 1),
         )
+
+    # Last, so that /api/... and /docs win over files. Page and API share one address: no CORS setup needed.
+    if web_dist.is_dir():
+        app.mount("/", StaticFiles(directory=web_dist, html=True), name="web")
+    else:
+        log.warning("The web page is not built yet. Run 'make web'.")
 
     return app
 

@@ -1,0 +1,145 @@
+/* Colors come from the pale blue-green security paper of US immigration notices. */
+:root {
+  color-scheme: light dark;
+  --page: #e8f0ee;
+  --sheet: #ffffff;
+  --ink: #17323a;
+  --ink-soft: #4a636a;
+  --rule: #bccfcc;
+  --action: #0e7474;
+  --on-action: #ffffff;
+  --panel: #17414a;
+  --panel-line: #4d8d8f;
+  --panel-text: #dcebe8;
+  --stamp: #ad1f3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #11262c;
+    --sheet: #193239;
+    --ink: #e6f0ee;
+    --ink-soft: #a3bbbb;
+    --rule: #34535a;
+    --action: #56b8b0;
+    --on-action: #0c2226;
+    --panel: #0c1d22;
+    --panel-line: #2f6468;
+    --stamp: #ff95a3;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.55 "Public Sans Variable", system-ui, sans-serif;
+}
+
+h1, h2, p, ul, pre { margin: 0; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.app {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  height: 100dvh;
+}
+
+/* Left panel: what the data is */
+aside {
+  background: var(--panel);
+  color: var(--panel-text);
+  overflow-y: auto;
+}
+.guilloche { display: block; width: 100%; height: 9.5rem; }
+.guilloche path { fill: none; stroke: var(--panel-line); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.about { display: grid; gap: 1rem; padding: 1.25rem 1.75rem 2rem; font-size: 0.9375rem; }
+.name { font-size: 1.625rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; color: #ffffff; }
+.coverage { border-top: 1px solid var(--panel-line); padding-top: 1rem; }
+
+/* Right side: questions, answers, input */
+main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  height: 100dvh;
+}
+.thread { overflow-y: auto; padding: 0 2.5rem; }
+.thread > *, form > * { max-width: 47rem; margin-inline: auto; }
+
+.start { padding: 14vh 0 2rem; }
+.start h1 { max-width: 13em; font-size: clamp(2rem, 4.2vw, 3.125rem); font-weight: 780; line-height: 1.06; letter-spacing: -0.032em; text-wrap: balance; }
+.start ul { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+.start li { border-bottom: 1px solid var(--rule); }
+.start li button { width: 100%; padding: 0.875rem 0; border: 0; background: none; text-align: left; }
+.start li button:hover { color: var(--action); text-decoration: underline; text-underline-offset: 0.2em; }
+
+article { padding: 2rem 0; }
+article + article { border-top: 1px solid var(--rule); }
+/* Leaves room so that the newest question can always scroll to the top. */
+article:last-child { min-height: calc(100dvh - 9rem); }
+h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+.answer { margin-top: 0.75rem; max-width: 42rem; font-size: 1.0625rem; white-space: pre-line; }
+
+.working { margin-top: 0.75rem; color: var(--ink-soft); }
+.working::after { content: ""; display: block; width: 9rem; height: 2px; margin-top: 0.625rem; background: linear-gradient(90deg, transparent, var(--action), transparent) 0 0 / 50% 100% no-repeat var(--rule); animation: search 1.3s linear infinite; }
+@keyframes search { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+
+.error { margin-top: 0.75rem; color: var(--stamp); }
+
+.result { margin-top: 1.25rem; }
+.table-scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.5rem 0.875rem; text-align: left; vertical-align: baseline; }
+th { font-weight: 650; }
+thead { border-bottom: 2px solid var(--ink); }
+tbody tr + tr td { border-top: 1px solid var(--rule); }
+.nowrap { white-space: nowrap; }
+.number { text-align: right; white-space: nowrap; }
+.bar-cell { width: 45%; min-width: 6rem; padding-left: 0; vertical-align: middle; }
+.bar { display: block; height: 0.75rem; min-width: 2px; border-radius: 0 3px 3px 0; background: var(--action); }
+
+.link { padding: 0; border: 0; background: none; color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.result .link, .error .link { margin-top: 0.75rem; }
+.note { font-size: 0.875rem; color: var(--ink-soft); }
+.result .note { margin-top: 0.75rem; }
+
+details { margin-top: 1rem; }
+summary { width: fit-content; cursor: pointer; font-size: 0.9375rem; color: var(--ink-soft); }
+details .note { margin-top: 0.5rem; }
+pre { margin-top: 0.5rem; padding: 0.875rem; background: var(--sheet); border: 1px solid var(--rule); font: 0.8125rem/1.55 ui-monospace, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+form { padding: 0.75rem 2.5rem 1rem; border-top: 1px solid var(--rule); }
+.composer { display: flex; align-items: flex-end; background: var(--sheet); border: 2px solid var(--ink); }
+.composer:focus-within { border-color: var(--action); }
+textarea { flex: 1; min-width: 0; max-height: 9rem; padding: 0.75rem 0.875rem; border: 0; background: none; resize: none; field-sizing: content; }
+textarea:focus-visible { outline: none; }
+textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.composer button { align-self: stretch; padding: 0 1.75rem; border: 0; background: var(--action); color: var(--on-action); font-weight: 650; }
+.composer button:disabled { opacity: 1; background: var(--rule); color: var(--ink-soft); }
+form .note { margin-top: 0.5rem; }
+
+@media (max-width: 56rem) {
+  .app { display: flex; flex-direction: column; }
+  aside { flex: none; overflow: visible; }
+  .guilloche { display: none; }
+  .about { padding: 0.75rem 1.125rem; }
+  .about p:not(.name) { display: none; }
+  .name { font-size: 1.125rem; }
+  main { flex: 1; height: auto; min-height: 0; }
+  .thread { padding: 0 1.125rem; }
+  .start { padding-top: 2rem; }
+  .start ul { margin-top: 1.5rem; }
+  form { padding: 0.75rem 1.125rem; }
+  th, td { padding-inline: 0.625rem; }
+  .bar-cell { width: 30%; min-width: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working::after { animation: none; }
+}

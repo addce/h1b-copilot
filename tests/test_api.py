@@ -53,3 +53,16 @@ def test_errors_do_not_leak_details():
 
 def test_database_down_is_503():
     assert post(FakeGraph(raises=psycopg.OperationalError("connection refused"))).status_code == 503
+
+
+def test_page_is_served_next_to_the_api(tmp_path):
+    (tmp_path / "index.html").write_text("<title>H-1B Job Copilot</title>")
+    with TestClient(create_app(FakeGraph(STATE), web_dist=tmp_path)) as client:
+        assert "H-1B Job Copilot" in client.get("/").text
+        assert client.post("/api/ask", json={"question": "Who files most?"}).status_code == 200
+
+
+def test_api_works_before_the_page_is_built(tmp_path):
+    with TestClient(create_app(FakeGraph(STATE), web_dist=tmp_path / "missing")) as client:
+        assert client.get("/").status_code == 404
+        assert client.get("/docs").status_code == 200
