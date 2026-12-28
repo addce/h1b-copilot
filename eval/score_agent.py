@@ -4,7 +4,7 @@
     make score SET=heldout        the unseen questions (see the rules in eval/heldout_questions.yaml)
     make score Q=q011             one question
     make score N=3                every question 3 times (the model does not always answer the same)
-    make score PROMPT=562ef23     use agent/prompts.py from an older git commit, to compare fairly
+    make score PROMPT=6c499cf     use agent/prompts.py from an older git commit, to compare fairly
     make score NOTE="new rule"    write a note next to the score
 
 The correct answer is recomputed from the golden SQL each time, so it never goes stale.
