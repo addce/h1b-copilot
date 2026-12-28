@@ -4,3 +4,6 @@ openpyxl>=3.1   # streams .xlsx in read-only mode, so memory stays low on 700k-r
 pytest>=8
 pyyaml>=6
 psycopg[binary]>=3.2   # Postgres driver, used by eval/ and later by the agent
+langgraph>=1.0
+langchain-google-genai>=4.0
+sqlglot>=27            # parses the model's SQL so agent/sql_guard.py can check it
