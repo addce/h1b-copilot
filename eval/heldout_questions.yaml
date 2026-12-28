@@ -1,0 +1,178 @@
+# Held-out questions: a final exam for the agent.
+# Never change the prompt because of a failure here. A question that was used to improve the
+# prompt is no longer unseen: move it to seed_questions.yaml and write a new one.
+#   refuse: true   the data cannot answer this, so the agent must say so instead of guessing
+
+- id: h01
+  must_match: [lca_count]
+  question: "How many certified H-1B LCAs did OpenAI file in FY2026?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND company ILIKE 'openai%';
+
+- id: h02
+  must_match: [median_wage]
+  question: "What did NVIDIA offer software developers in FY2025, as a median yearly wage?"
+  sql: |
+    SELECT round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from))::numeric) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2025 AND company = 'NVIDIA' AND soc_code = '15-1252' AND wage_flag = 'ok';
+
+- id: h03
+  must_match: [worksite_state]
+  question: "Which 5 states had the most certified H-1B LCAs for data scientists in FY2024?"
+  sql: |
+    SELECT worksite_state, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2024 AND soc_code = '15-2051'
+    GROUP BY worksite_state
+    ORDER BY lca_count DESC
+    LIMIT 5;
+
+- id: h04
+  must_match: [lca_count]
+  question: "How many E-3 LCAs were certified in FY2026?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM lca_cases
+    WHERE fiscal_year = 2026 AND visa_class = 'E-3 Australian' AND case_status = 'certified';
+
+- id: h05
+  must_match: [california_pct]
+  question: "What percentage of Google's certified H-1B LCAs in FY2026 were for jobs in California?"
+  sql: |
+    SELECT round(100.0 * count(*) FILTER (WHERE worksite_state = 'CA') / count(*), 1) AS california_pct
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND company = 'Google';
+
+- id: h06
+  must_match: [company]
+  question: "Which 10 companies had the most certified H-1B LCAs in FY2026, across all occupations?"
+  sql: |
+    SELECT company, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026
+    GROUP BY company
+    ORDER BY lca_count DESC
+    LIMIT 10;
+
+- id: h07
+  question: "How many H-1B LCAs were certified in each fiscal year from 2024 to 2026?"
+  sql: |
+    SELECT fiscal_year, count(*) AS lca_count
+    FROM h1b_filings
+    GROUP BY fiscal_year
+    ORDER BY fiscal_year;
+
+- id: h08
+  must_match: [worksite_city]
+  question: "In which 5 cities did Meta file the most certified H-1B LCAs in FY2025?"
+  sql: |
+    SELECT worksite_city, worksite_state, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2025 AND company = 'Meta'
+    GROUP BY worksite_city, worksite_state
+    ORDER BY lca_count DESC
+    LIMIT 5;
+
+- id: h09
+  must_match: [dependent_pct]
+  question: "What percentage of certified H-1B LCAs in FY2026 came from H-1B dependent employers?"
+  sql: |
+    SELECT round(100.0 * count(*) FILTER (WHERE h1b_dependent) / count(*), 1) AS dependent_pct
+    FROM h1b_filings
+    WHERE fiscal_year = 2026;
+
+- id: h10
+  must_match: [company]
+  question: "Which 5 companies filed the most certified H-1B LCAs for mechanical engineers in Michigan in FY2025?"
+  sql: |
+    SELECT company, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2025 AND soc_code = '17-2141' AND worksite_state = 'MI'
+    GROUP BY company
+    ORDER BY lca_count DESC
+    LIMIT 5;
+
+- id: h11
+  question: "How many companies had at least 1,000 certified H-1B LCAs in FY2026?"
+  sql: |
+    SELECT count(*) AS companies
+    FROM (SELECT company FROM h1b_filings WHERE fiscal_year = 2026 GROUP BY company HAVING count(*) >= 1000) AS big;
+
+- id: h12
+  question: "How many certified H-1B LCAs in FY2026 were for part-time jobs?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND NOT full_time;
+
+- id: h13
+  must_match: [worksite_state, median_wage]
+  question: "For new-grad software developers in FY2026, compare the median yearly offered wage in California, Washington, Texas and New York state."
+  sql: |
+    SELECT worksite_state,
+           round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from))::numeric) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 AND wage_flag = 'ok'
+      AND worksite_state IN ('CA', 'WA', 'TX', 'NY')
+    GROUP BY worksite_state
+    ORDER BY median_wage DESC;
+  notes: "New grad = wage level I."
+
+- id: h14
+  must_match: [change_pct]
+  question: "By what percentage did Microsoft's certified H-1B LCAs for software developers change from FY2025 to FY2026?"
+  sql: |
+    SELECT round(100.0 * (count(*) FILTER (WHERE fiscal_year = 2026) - count(*) FILTER (WHERE fiscal_year = 2025))
+                 / count(*) FILTER (WHERE fiscal_year = 2025), 1) AS change_pct
+    FROM h1b_filings
+    WHERE company = 'Microsoft' AND soc_code = '15-1252';
+
+- id: h15
+  must_match: [soc_code]
+  question: "Among occupations with at least 1,000 certified H-1B LCAs in FY2026, which 5 had the highest median yearly offered wage?"
+  sql: |
+    SELECT soc_code,
+           mode() WITHIN GROUP (ORDER BY soc_title) AS occupation,
+           round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)
+                 FILTER (WHERE wage_flag = 'ok'))::numeric) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026
+    GROUP BY soc_code
+    HAVING count(*) >= 1000
+    ORDER BY median_wage DESC
+    LIMIT 5;
+
+- id: h16
+  question: "How many H-1B LCAs were withdrawn before certification in FY2025?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM lca_cases
+    WHERE fiscal_year = 2025 AND visa_class = 'H-1B' AND case_status = 'withdrawn';
+  notes: "certified_withdrawn means withdrawn after certification, so it does not count."
+
+- id: h17
+  must_match: [company]
+  question: "Which 5 companies filed the most entry-level data scientist H-1B LCAs in FY2026?"
+  sql: |
+    SELECT company, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-2051' AND pw_wage_level = 1
+    GROUP BY company
+    ORDER BY lca_count DESC
+    LIMIT 5;
+
+- id: h18
+  refuse: true
+  question: "How many H-1B petitions did USCIS approve for Google in FY2025?"
+  notes: "LCAs come before petitions. This data has no USCIS approvals."
+
+- id: h19
+  refuse: true
+  question: "What are my chances of being selected in the FY2027 H-1B lottery at wage level II?"
+
+- id: h20
+  refuse: true
+  question: "Which companies sponsor green cards for new grads?"

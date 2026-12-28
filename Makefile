@@ -20,7 +20,7 @@ help:
 	@echo "make test       run unit tests"
 	@echo "make golden     run the 20 golden questions"
 	@echo "make ask Q=\"...\"  ask the AI agent a question"
-	@echo "make score      grade the agent on the golden questions"
+	@echo "make score      grade the agent on the golden questions (SET=heldout for the unseen ones)"
 	@echo "make psql       open a SQL shell"
 	@echo "make reset      delete the database volume (all loaded data)"
 
@@ -55,13 +55,13 @@ test:
 	$(PY) -m pytest -q
 
 golden:
-	@$(PY) -m eval.run_golden $(if $(Q),--only $(Q))
+	@$(PY) -m eval.run_golden $(if $(SET),--set $(SET)) $(if $(Q),--only $(Q))
 
 ask:
 	@$(PY) -m agent.cli "$$Q"
 
 score:
-	@$(PY) -m eval.score_agent $(if $(Q),--only $(Q)) $(if $(N),--repeat $(N)) $(if $(NOTE),--note "$(NOTE)")
+	@$(PY) -m eval.score_agent $(if $(SET),--set $(SET)) $(if $(Q),--only $(Q)) $(if $(N),--repeat $(N)) $(if $(PROMPT),--prompt $(PROMPT)) $(if $(NOTE),--note "$(NOTE)")
 
 psql:
 	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)

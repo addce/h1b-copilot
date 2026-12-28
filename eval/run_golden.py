@@ -3,10 +3,11 @@
 Usage:
     make golden            run all questions
     make golden Q=q006     run one question
+    make golden SET=heldout   run eval/heldout_questions.yaml instead
 
 The SQL runs as agent_ro, the same read-only login the AI agent will use, so a
 question that works here also works under the agent's limits (5 s timeout).
-Results go to eval/golden_results.json; week 5 compares the agent against them.
+Results go to eval/golden_results.json.
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 QUESTIONS = HERE / "seed_questions.yaml"
+SETS = {"seed": QUESTIONS, "heldout": HERE / "heldout_questions.yaml"}
 RESULTS = HERE / "golden_results.json"
 
 
@@ -33,7 +35,7 @@ def load_questions(path: Path) -> list[dict]:
     problems, seen = [], set()
     for i, q in enumerate(items, start=1):
         name = q.get("id") or f"item {i}"
-        for field in ("id", "question", "sql"):
+        for field in ("id", "question") if q.get("refuse") else ("id", "question", "sql"):
             if not q.get(field):
                 problems.append(f"{name}: missing '{field}'")
         if q.get("id") in seen:
@@ -86,12 +88,13 @@ def connect():
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="run a single question id, e.g. q006")
+    parser.add_argument("--set", choices=SETS, default="seed")
     args = parser.parse_args(argv)
 
     try:
-        questions = load_questions(QUESTIONS)
+        questions = [q for q in load_questions(SETS[args.set]) if not q.get("refuse")]
     except (ValueError, yaml.YAMLError) as e:
-        print(f"Problem in {QUESTIONS.name}:\n{e}", file=sys.stderr)
+        print(f"Problem in {SETS[args.set].name}:\n{e}", file=sys.stderr)
         return 1
     if args.only:
         questions = [q for q in questions if q["id"] == args.only]

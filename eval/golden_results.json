@@ -1,4 +1,338 @@
 {
+  "h01": {
+    "columns": [
+      "lca_count"
+    ],
+    "rows": [
+      [
+        273
+      ]
+    ]
+  },
+  "h02": {
+    "columns": [
+      "median_wage"
+    ],
+    "rows": [
+      [
+        187253
+      ]
+    ]
+  },
+  "h03": {
+    "columns": [
+      "worksite_state",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "CA",
+        4633
+      ],
+      [
+        "TX",
+        3089
+      ],
+      [
+        "NY",
+        2253
+      ],
+      [
+        "WA",
+        2238
+      ],
+      [
+        "NJ",
+        1373
+      ]
+    ]
+  },
+  "h04": {
+    "columns": [
+      "lca_count"
+    ],
+    "rows": [
+      [
+        8979
+      ]
+    ]
+  },
+  "h05": {
+    "columns": [
+      "california_pct"
+    ],
+    "rows": [
+      [
+        69.5
+      ]
+    ]
+  },
+  "h06": {
+    "columns": [
+      "company",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        25183
+      ],
+      [
+        "Google",
+        8879
+      ],
+      [
+        "Cognizant",
+        7071
+      ],
+      [
+        "Apple",
+        6428
+      ],
+      [
+        "EY",
+        6248
+      ],
+      [
+        "Microsoft",
+        6067
+      ],
+      [
+        "Meta",
+        5998
+      ],
+      [
+        "Deloitte",
+        5770
+      ],
+      [
+        "Infosys",
+        5388
+      ],
+      [
+        "Tata Consultancy Services",
+        3987
+      ]
+    ]
+  },
+  "h07": {
+    "columns": [
+      "fiscal_year",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        2024,
+        486374
+      ],
+      [
+        2025,
+        526795
+      ],
+      [
+        2026,
+        492941
+      ]
+    ]
+  },
+  "h08": {
+    "columns": [
+      "worksite_city",
+      "worksite_state",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "Menlo Park",
+        "CA",
+        2896
+      ],
+      [
+        "Bellevue",
+        "WA",
+        974
+      ],
+      [
+        "New York",
+        "NY",
+        745
+      ],
+      [
+        "Sunnyvale",
+        "CA",
+        396
+      ],
+      [
+        "Seattle",
+        "WA",
+        287
+      ]
+    ]
+  },
+  "h09": {
+    "columns": [
+      "dependent_pct"
+    ],
+    "rows": [
+      [
+        23.4
+      ]
+    ]
+  },
+  "h10": {
+    "columns": [
+      "company",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "General Motors",
+        205
+      ],
+      [
+        "Ford",
+        148
+      ],
+      [
+        "Fca Us",
+        95
+      ],
+      [
+        "Akkodis",
+        52
+      ],
+      [
+        "Engineering Technology Associates",
+        30
+      ]
+    ]
+  },
+  "h11": {
+    "columns": [
+      "companies"
+    ],
+    "rows": [
+      [
+        38
+      ]
+    ]
+  },
+  "h12": {
+    "columns": [
+      "lca_count"
+    ],
+    "rows": [
+      [
+        9676
+      ]
+    ]
+  },
+  "h13": {
+    "columns": [
+      "worksite_state",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "CA",
+        150000
+      ],
+      [
+        "NY",
+        135000
+      ],
+      [
+        "WA",
+        129000
+      ],
+      [
+        "TX",
+        91000
+      ]
+    ]
+  },
+  "h14": {
+    "columns": [
+      "change_pct"
+    ],
+    "rows": [
+      [
+        -32.4
+      ]
+    ]
+  },
+  "h15": {
+    "columns": [
+      "soc_code",
+      "occupation",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "29-1229",
+        "Physicians, All Other",
+        267750
+      ],
+      [
+        "29-1216",
+        "General Internal Medicine Physicians",
+        255000
+      ],
+      [
+        "23-1011",
+        "Lawyers",
+        225000
+      ],
+      [
+        "11-3021",
+        "Computer and Information Systems Managers",
+        210291
+      ],
+      [
+        "11-3031",
+        "Financial Managers",
+        200000
+      ]
+    ]
+  },
+  "h16": {
+    "columns": [
+      "lca_count"
+    ],
+    "rows": [
+      [
+        9211
+      ]
+    ]
+  },
+  "h17": {
+    "columns": [
+      "company",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        292
+      ],
+      [
+        "Meta",
+        143
+      ],
+      [
+        "Walmart",
+        96
+      ],
+      [
+        "ByteDance",
+        77
+      ],
+      [
+        "Deloitte",
+        75
+      ]
+    ]
+  },
   "q001": {
     "columns": [
       "company",

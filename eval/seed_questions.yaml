@@ -49,7 +49,7 @@
 
 - id: q004
   must_match: [company]
-  question: "Among companies with at least 50 certified H-1B LCAs for Software Developers in FY2025, which 10 had the highest share at wage level III or above?"
+  question: "Counting only certified H-1B LCAs for Software Developers in FY2025 that list a wage level, which 10 companies with at least 50 such LCAs had the highest share at level III or above?"
   sql: |
     SELECT company,
            count(*) AS lca_count,

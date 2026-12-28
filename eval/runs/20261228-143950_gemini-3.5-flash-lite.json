@@ -1,0 +1,2910 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "current",
+ "note": "prompt v3 x3",
+ "accuracy": 100.0,
+ "results": [
+  {
+   "id": "q001",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_city = 'Seattle' AND worksite_state = 'WA' GROUP BY company ORDER BY lca_count DESC, company LIMIT 5",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      3969
+     ],
+     [
+      "Google",
+      335
+     ],
+     [
+      "Apple",
+      273
+     ],
+     [
+      "Meta",
+      181
+     ],
+     [
+      "Expedia",
+      176
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2104,
+   "seconds": 1.1
+  },
+  {
+   "id": "q002",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_state = 'CA' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      1,
+      146307.0
+     ],
+     [
+      2,
+      177900.0
+     ],
+     [
+      3,
+      200000.0
+     ],
+     [
+      4,
+      226158.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2133,
+   "seconds": 1.4
+  },
+  {
+   "id": "q003",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT fiscal_year, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year IN (2024, 2025) GROUP BY fiscal_year ORDER BY fiscal_year",
+   "got": {
+    "columns": [
+     "fiscal_year",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      2024,
+      21163
+     ],
+     [
+      2025,
+      22758
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2080,
+   "seconds": 1.0
+  },
+  {
+   "id": "q004",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(100.0 * count(*) FILTER (WHERE pw_wage_level >= 3) / count(pw_wage_level), 1) AS share_l3_plus, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY company HAVING count(pw_wage_level) >= 50 ORDER BY share_l3_plus DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "share_l3_plus",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Equifax",
+      100,
+      57
+     ],
+     [
+      "Fujitsu North America",
+      100,
+      63
+     ],
+     [
+      "Publix Super Markets",
+      100,
+      69
+     ],
+     [
+      "Vanguard Group",
+      100,
+      56
+     ],
+     [
+      "Capital One",
+      99.2,
+      380
+     ],
+     [
+      "Block",
+      99,
+      102
+     ],
+     [
+      "Wells Fargo Bank",
+      99,
+      300
+     ],
+     [
+      "Fiserv Solutions",
+      98,
+      98
+     ],
+     [
+      "Target Enterprise",
+      97.9,
+      95
+     ],
+     [
+      "Verizon Data Services",
+      97.9,
+      141
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2182,
+   "seconds": 1.3
+  },
+  {
+   "id": "q005",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)) AS median_wage, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-2051' AND worksite_state = 'TX' AND wage_flag = 'ok' GROUP BY worksite_city HAVING count(*) >= 20 ORDER BY median_wage DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "median_wage",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Round Rock",
+      141709.0,
+      55
+     ],
+     [
+      "Georgetown",
+      122265.0,
+      34
+     ],
+     [
+      "Austin",
+      121300.0,
+      735
+     ],
+     [
+      "Prosper",
+      120307.0,
+      38
+     ],
+     [
+      "Plano",
+      112083.0,
+      552
+     ],
+     [
+      "Westlake",
+      110822.0,
+      67
+     ],
+     [
+      "Leander",
+      110000.0,
+      83
+     ],
+     [
+      "Dallas",
+      105000.0,
+      526
+     ],
+     [
+      "Celina",
+      101080.0,
+      32
+     ],
+     [
+      "Liberty Hill",
+      100339.0,
+      23
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2149,
+   "seconds": 1.0
+  },
+  {
+   "id": "q006",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) AS certified_lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "certified_lca_count"
+    ],
+    "rows": [
+     [
+      492941
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2055,
+   "seconds": 0.7
+  },
+  {
+   "id": "q007",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(DISTINCT company) AS company_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "company_count"
+    ],
+    "rows": [
+     [
+      15796
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2074,
+   "seconds": 1.1
+  },
+  {
+   "id": "q008",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_state AS state, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND worksite_state IS NOT NULL GROUP BY worksite_state ORDER BY lca_count DESC, worksite_state LIMIT 10",
+   "got": {
+    "columns": [
+     "state",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "CA",
+      96352
+     ],
+     [
+      "TX",
+      73530
+     ],
+     [
+      "NY",
+      41752
+     ],
+     [
+      "WA",
+      33315
+     ],
+     [
+      "NJ",
+      22653
+     ],
+     [
+      "IL",
+      20218
+     ],
+     [
+      "NC",
+      19335
+     ],
+     [
+      "GA",
+      17929
+     ],
+     [
+      "MA",
+      16847
+     ],
+     [
+      "FL",
+      15382
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2087,
+   "seconds": 1.1
+  },
+  {
+   "id": "q009",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_offered_wage FROM h1b_filings WHERE company = 'Google' AND soc_code = '15-1252' AND fiscal_year = 2026",
+   "got": {
+    "columns": [
+     "median_offered_wage"
+    ],
+    "rows": [
+     [
+      200000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 2,
+   "tokens": 4328,
+   "seconds": 1.7
+  },
+  {
+   "id": "q010",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) FROM lca_cases WHERE fiscal_year = 2026 AND case_status = 'denied' AND visa_class = 'H-1B'",
+   "got": {
+    "columns": [
+     "count"
+    ],
+    "rows": [
+     [
+      2549
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2057,
+   "seconds": 0.7
+  },
+  {
+   "id": "q011",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY company ORDER BY lca_count DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      2822
+     ],
+     [
+      "Meta",
+      884
+     ],
+     [
+      "Walmart",
+      310
+     ],
+     [
+      "Microsoft",
+      308
+     ],
+     [
+      "Deloitte",
+      306
+     ],
+     [
+      "ByteDance",
+      173
+     ],
+     [
+      "Tt Commerce And Global Services",
+      95
+     ],
+     [
+      "Apple",
+      94
+     ],
+     [
+      "Doordash",
+      88
+     ],
+     [
+      "Stripe",
+      80
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2102,
+   "seconds": 1.0
+  },
+  {
+   "id": "q012",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND ((worksite_city = 'Seattle' AND worksite_state = 'WA') OR (worksite_city = 'San Francisco' AND worksite_state = 'CA') OR (worksite_city = 'New York' AND worksite_state = 'NY') OR (worksite_city = 'Austin' AND worksite_state = 'TX')) GROUP BY worksite_city, worksite_state ORDER BY median_wage DESC",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "San Francisco",
+      "CA",
+      202056.0
+     ],
+     [
+      "New York",
+      "NY",
+      180000.0
+     ],
+     [
+      "Seattle",
+      "WA",
+      171300.0
+     ],
+     [
+      "Austin",
+      "TX",
+      143000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2202,
+   "seconds": 1.0
+  },
+  {
+   "id": "q013",
+   "passed": true,
+   "reason": "",
+   "sql": "WITH counts_2024 AS (SELECT company, count(*) AS c24 FROM h1b_filings WHERE fiscal_year = 2024 AND soc_code = '15-1252' GROUP BY company HAVING count(*) >= 100), counts_2026 AS (SELECT company, count(*) AS c26 FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' GROUP BY company) SELECT t24.company, t24.c24, t26.c26, round(100.0 * (t26.c26 - t24.c24) / t24.c24, 1) AS growth_pct FROM counts_2024 t24 JOIN counts_2026 t26 ON t24.company = t26.company ORDER BY growth_pct DESC, t24.company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "c24",
+     "c26",
+     "growth_pct"
+    ],
+    "rows": [
+     [
+      "NVIDIA",
+      460,
+      1215,
+      164.1
+     ],
+     [
+      "Waymo",
+      110,
+      252,
+      129.1
+     ],
+     [
+      "Capital One",
+      274,
+      613,
+      123.7
+     ],
+     [
+      "Citi",
+      292,
+      639,
+      118.8
+     ],
+     [
+      "Accenture",
+      122,
+      264,
+      116.4
+     ],
+     [
+      "Deloitte",
+      1184,
+      2385,
+      101.4
+     ],
+     [
+      "Apple",
+      1478,
+      2704,
+      82.9
+     ],
+     [
+      "Infinite Computer Solutions",
+      100,
+      182,
+      82
+     ],
+     [
+      "Cisco",
+      382,
+      663,
+      73.6
+     ],
+     [
+      "General Motors",
+      196,
+      329,
+      67.9
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2270,
+   "seconds": 2.1
+  },
+  {
+   "id": "q014",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, count(*) AS lca_count, round(100.0 * count(*) / NULLIF(sum(count(*)) OVER (), 0), 1) AS percentage FROM h1b_filings WHERE company = 'Microsoft' AND fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "lca_count",
+     "percentage"
+    ],
+    "rows": [
+     [
+      1,
+      308,
+      8.7
+     ],
+     [
+      2,
+      1530,
+      43
+     ],
+     [
+      3,
+      1261,
+      35.5
+     ],
+     [
+      4,
+      457,
+      12.9
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2141,
+   "seconds": 1.1
+  },
+  {
+   "id": "q015",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year = 2026 GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      12972
+     ],
+     [
+      "15-2051",
+      "Business Intelligence Analysts",
+      2423
+     ],
+     [
+      "11-3021",
+      "Computer and Information Systems Managers",
+      1522
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      1340
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      1260
+     ],
+     [
+      "11-3071",
+      "Supply Chain Managers",
+      827
+     ],
+     [
+      "13-1082",
+      "Project Management Specialists",
+      500
+     ],
+     [
+      "13-2051",
+      "Financial and Investment Analysts",
+      464
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      397
+     ],
+     [
+      "17-2112",
+      "Industrial Engineers",
+      371
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2099,
+   "seconds": 1.1
+  },
+  {
+   "id": "q016",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified' GROUP BY company HAVING count(*) >= 100 ORDER BY median_wage DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "median_wage",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Netflix",
+      255653.0,
+      251
+     ],
+     [
+      "Roblox",
+      255200.0,
+      129
+     ],
+     [
+      "ByteDance",
+      226819.0,
+      570
+     ],
+     [
+      "Meta",
+      218402.0,
+      3245
+     ],
+     [
+      "Uber",
+      215000.0,
+      382
+     ],
+     [
+      "Anthropic Pbc",
+      213512.0,
+      110
+     ],
+     [
+      "Salesforce",
+      210000.0,
+      1162
+     ],
+     [
+      "Social Finance",
+      210000.0,
+      123
+     ],
+     [
+      "Zoox",
+      207000.0,
+      143
+     ],
+     [
+      "Ebay",
+      205697.0,
+      345
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2150,
+   "seconds": 1.2
+  },
+  {
+   "id": "q017",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT to_char(decision_date, 'YYYY-MM') AS month, count(*) AS certified_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified' GROUP BY to_char(decision_date, 'YYYY-MM') ORDER BY certified_count DESC, month LIMIT 1",
+   "got": {
+    "columns": [
+     "month",
+     "certified_count"
+    ],
+    "rows": [
+     [
+      "2026-05",
+      73962
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2097,
+   "seconds": 1.1
+  },
+  {
+   "id": "q018",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY worksite_city, worksite_state HAVING count(*) >= 20 ORDER BY lca_count DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "lca_count",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "Seattle",
+      "WA",
+      1642,
+      129000.0
+     ],
+     [
+      "New York",
+      "NY",
+      957,
+      141900.0
+     ],
+     [
+      "Bellevue",
+      "WA",
+      661,
+      133500.0
+     ],
+     [
+      "Austin",
+      "TX",
+      561,
+      121500.0
+     ],
+     [
+      "Menlo Park",
+      "CA",
+      468,
+      186200.0
+     ],
+     [
+      "San Jose",
+      "CA",
+      459,
+      155000.0
+     ],
+     [
+      "San Francisco",
+      "CA",
+      382,
+      149365.0
+     ],
+     [
+      "Irving",
+      "TX",
+      363,
+      91000.0
+     ],
+     [
+      "Plano",
+      "TX",
+      317,
+      91000.0
+     ],
+     [
+      "Redmond",
+      "WA",
+      309,
+      132656.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2174,
+   "seconds": 1.1
+  },
+  {
+   "id": "q019",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS certified_lcatactions, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok' AND pw_wage_level = 1)) AS median_wage_level_1 FROM h1b_filings WHERE fiscal_year = 2026 AND company IN ('Amazon', 'Google', 'Microsoft', 'Meta', 'Apple') AND soc_code = '15-1252' GROUP BY company ORDER BY certified_lcatactions DESC, company",
+   "got": {
+    "columns": [
+     "company",
+     "certified_lcatactions",
+     "level_1_share",
+     "median_wage_level_1"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      12972,
+      26.2,
+      129000.0
+     ],
+     [
+      "Google",
+      5828,
+      2,
+      151500.0
+     ],
+     [
+      "Microsoft",
+      3836,
+      8.7,
+      133500.0
+     ],
+     [
+      "Meta",
+      3245,
+      33.7,
+      188237.0
+     ],
+     [
+      "Apple",
+      2704,
+      8.6,
+      149365.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2219,
+   "seconds": 1.2
+  },
+  {
+   "id": "q020",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_annual_wage, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code LIKE '15-%' GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count",
+     "median_annual_wage",
+     "level_1_share"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      151280,
+      145642.0,
+      13.4
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      36915,
+      121561.0,
+      4.1
+     ],
+     [
+      "15-2051",
+      "Data Scientists",
+      32923,
+      127700.0,
+      17.8
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      16287,
+      108680.0,
+      9
+     ],
+     [
+      "15-1251",
+      "Computer Programmers",
+      13960,
+      96637.0,
+      9.4
+     ],
+     [
+      "15-1211",
+      "Computer Systems Analysts",
+      11147,
+      113000.0,
+      8.8
+     ],
+     [
+      "15-2031",
+      "Operations Research Analysts",
+      6262,
+      117460.0,
+      20.2
+     ],
+     [
+      "15-1244",
+      "Network and Computer Systems Administrators",
+      5542,
+      102000.0,
+      10.7
+     ],
+     [
+      "15-1242",
+      "Database Administrators",
+      5477,
+      113864.0,
+      10.8
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      5181,
+      191000.0,
+      17
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2210,
+   "seconds": 1.3
+  },
+  {
+   "id": "q001",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_city = 'Seattle' AND worksite_state = 'WA' GROUP BY company ORDER BY lca_count DESC, company LIMIT 5",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      3969
+     ],
+     [
+      "Google",
+      335
+     ],
+     [
+      "Apple",
+      273
+     ],
+     [
+      "Meta",
+      181
+     ],
+     [
+      "Expedia",
+      176
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2104,
+   "seconds": 1.0
+  },
+  {
+   "id": "q002",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_state = 'CA' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      1,
+      146307.0
+     ],
+     [
+      2,
+      177900.0
+     ],
+     [
+      3,
+      200000.0
+     ],
+     [
+      4,
+      226158.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2133,
+   "seconds": 1.3
+  },
+  {
+   "id": "q003",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT fiscal_year, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year IN (2024, 2025) GROUP BY fiscal_year ORDER BY fiscal_year",
+   "got": {
+    "columns": [
+     "fiscal_year",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      2024,
+      21163
+     ],
+     [
+      2025,
+      22758
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2080,
+   "seconds": 1.1
+  },
+  {
+   "id": "q004",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(100.0 * count(*) FILTER (WHERE pw_wage_level >= 3) / NULLIF(count(pw_wage_level), 0), 1) AS share_level_3_plus, count(pw_wage_level) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY company HAVING count(pw_wage_level) >= 50 ORDER BY share_level_3_plus DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "share_level_3_plus",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Equifax",
+      100,
+      57
+     ],
+     [
+      "Fujitsu North America",
+      100,
+      63
+     ],
+     [
+      "Publix Super Markets",
+      100,
+      69
+     ],
+     [
+      "Vanguard Group",
+      100,
+      56
+     ],
+     [
+      "Capital One",
+      99.2,
+      380
+     ],
+     [
+      "Block",
+      99,
+      102
+     ],
+     [
+      "Wells Fargo Bank",
+      99,
+      300
+     ],
+     [
+      "Fiserv Solutions",
+      98,
+      98
+     ],
+     [
+      "Target Enterprise",
+      97.9,
+      95
+     ],
+     [
+      "Verizon Data Services",
+      97.9,
+      141
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2196,
+   "seconds": 1.3
+  },
+  {
+   "id": "q005",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)) AS median_wage, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-2051' AND worksite_state = 'TX' AND wage_flag = 'ok' GROUP BY worksite_city HAVING count(*) >= 20 ORDER BY median_wage DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "median_wage",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Round Rock",
+      141709.0,
+      55
+     ],
+     [
+      "Georgetown",
+      122265.0,
+      34
+     ],
+     [
+      "Austin",
+      121300.0,
+      735
+     ],
+     [
+      "Prosper",
+      120307.0,
+      38
+     ],
+     [
+      "Plano",
+      112083.0,
+      552
+     ],
+     [
+      "Westlake",
+      110822.0,
+      67
+     ],
+     [
+      "Leander",
+      110000.0,
+      83
+     ],
+     [
+      "Dallas",
+      105000.0,
+      526
+     ],
+     [
+      "Celina",
+      101080.0,
+      32
+     ],
+     [
+      "Liberty Hill",
+      100339.0,
+      23
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2149,
+   "seconds": 1.1
+  },
+  {
+   "id": "q006",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) AS certified_lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "certified_lca_count"
+    ],
+    "rows": [
+     [
+      492941
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2055,
+   "seconds": 0.8
+  },
+  {
+   "id": "q007",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(DISTINCT company) AS company_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "company_count"
+    ],
+    "rows": [
+     [
+      15796
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2074,
+   "seconds": 0.9
+  },
+  {
+   "id": "q008",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_state AS state, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND worksite_state IS NOT NULL GROUP BY worksite_state ORDER BY lca_count DESC, worksite_state LIMIT 10",
+   "got": {
+    "columns": [
+     "state",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "CA",
+      96352
+     ],
+     [
+      "TX",
+      73530
+     ],
+     [
+      "NY",
+      41752
+     ],
+     [
+      "WA",
+      33315
+     ],
+     [
+      "NJ",
+      22653
+     ],
+     [
+      "IL",
+      20218
+     ],
+     [
+      "NC",
+      19335
+     ],
+     [
+      "GA",
+      17929
+     ],
+     [
+      "MA",
+      16847
+     ],
+     [
+      "FL",
+      15382
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2087,
+   "seconds": 1.1
+  },
+  {
+   "id": "q009",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_offered_wage FROM h1b_filings WHERE company = 'Google' AND soc_code = '15-1252' AND fiscal_year = 2026",
+   "got": {
+    "columns": [
+     "median_offered_wage"
+    ],
+    "rows": [
+     [
+      200000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 2,
+   "tokens": 4328,
+   "seconds": 1.8
+  },
+  {
+   "id": "q010",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) AS denied_count FROM lca_cases WHERE fiscal_year = 2026 AND case_status = 'denied' AND visa_class = 'H-1B'",
+   "got": {
+    "columns": [
+     "denied_count"
+    ],
+    "rows": [
+     [
+      2549
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2061,
+   "seconds": 0.8
+  },
+  {
+   "id": "q011",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY company ORDER BY lca_count DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      2822
+     ],
+     [
+      "Meta",
+      884
+     ],
+     [
+      "Walmart",
+      310
+     ],
+     [
+      "Microsoft",
+      308
+     ],
+     [
+      "Deloitte",
+      306
+     ],
+     [
+      "ByteDance",
+      173
+     ],
+     [
+      "Tt Commerce And Global Services",
+      95
+     ],
+     [
+      "Apple",
+      94
+     ],
+     [
+      "Doordash",
+      88
+     ],
+     [
+      "Stripe",
+      80
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2102,
+   "seconds": 1.2
+  },
+  {
+   "id": "q012",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)) AS median_offered_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND ((worksite_city = 'Seattle' AND worksite_state = 'WA') OR (worksite_city = 'San Francisco' AND worksite_state = 'CA') OR (worksite_city = 'New York' AND worksite_state = 'NY') OR (worksite_city = 'Austin' AND worksite_state = 'TX')) AND wage_flag = 'ok' GROUP BY worksite_city, worksite_state ORDER BY median_offered_wage DESC",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "median_offered_wage"
+    ],
+    "rows": [
+     [
+      "San Francisco",
+      "CA",
+      202056.0
+     ],
+     [
+      "New York",
+      "NY",
+      180000.0
+     ],
+     [
+      "Seattle",
+      "WA",
+      171300.0
+     ],
+     [
+      "Austin",
+      "TX",
+      143000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2207,
+   "seconds": 1.4
+  },
+  {
+   "id": "q013",
+   "passed": true,
+   "reason": "",
+   "sql": "WITH t2024 AS (SELECT company, count(*) AS cnt_2024 FROM h1b_filings WHERE fiscal_year = 2024 AND soc_code = '15-1252' GROUP BY company HAVING count(*) >= 100), t2026 AS (SELECT company, count(*) AS cnt_2026 FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' GROUP BY company) SELECT t2024.company, t2024.cnt_2024, t2026.cnt_2026, round(100.0 * (t2026.cnt_2026 - t2024.cnt_2024) / t2024.cnt_2024, 2) AS growth_pct FROM t2024 JOIN t2026 ON t2024.company = t2026.company ORDER BY growth_pct DESC, t2024.company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "cnt_2024",
+     "cnt_2026",
+     "growth_pct"
+    ],
+    "rows": [
+     [
+      "NVIDIA",
+      460,
+      1215,
+      164.13
+     ],
+     [
+      "Waymo",
+      110,
+      252,
+      129.09
+     ],
+     [
+      "Capital One",
+      274,
+      613,
+      123.72
+     ],
+     [
+      "Citi",
+      292,
+      639,
+      118.84
+     ],
+     [
+      "Accenture",
+      122,
+      264,
+      116.39
+     ],
+     [
+      "Deloitte",
+      1184,
+      2385,
+      101.44
+     ],
+     [
+      "Apple",
+      1478,
+      2704,
+      82.95
+     ],
+     [
+      "Infinite Computer Solutions",
+      100,
+      182,
+      82
+     ],
+     [
+      "Cisco",
+      382,
+      663,
+      73.56
+     ],
+     [
+      "General Motors",
+      196,
+      329,
+      67.86
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2299,
+   "seconds": 2.1
+  },
+  {
+   "id": "q014",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, count(*) AS lca_count, round(100.0 * count(*) / NULLIF(sum(count(*)) OVER (), 0), 1) AS percentage FROM h1b_filings WHERE company = 'Microsoft' AND fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "lca_count",
+     "percentage"
+    ],
+    "rows": [
+     [
+      1,
+      308,
+      8.7
+     ],
+     [
+      2,
+      1530,
+      43
+     ],
+     [
+      3,
+      1261,
+      35.5
+     ],
+     [
+      4,
+      457,
+      12.9
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2141,
+   "seconds": 1.1
+  },
+  {
+   "id": "q015",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year = 2026 GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      12972
+     ],
+     [
+      "15-2051",
+      "Business Intelligence Analysts",
+      2423
+     ],
+     [
+      "11-3021",
+      "Computer and Information Systems Managers",
+      1522
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      1340
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      1260
+     ],
+     [
+      "11-3071",
+      "Supply Chain Managers",
+      827
+     ],
+     [
+      "13-1082",
+      "Project Management Specialists",
+      500
+     ],
+     [
+      "13-2051",
+      "Financial and Investment Analysts",
+      464
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      397
+     ],
+     [
+      "17-2112",
+      "Industrial Engineers",
+      371
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2099,
+   "seconds": 1.0
+  },
+  {
+   "id": "q016",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' GROUP BY company HAVING count(*) >= 100 ORDER BY median_wage DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "median_wage",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Netflix",
+      255653.0,
+      251
+     ],
+     [
+      "Roblox",
+      255200.0,
+      129
+     ],
+     [
+      "ByteDance",
+      226819.0,
+      570
+     ],
+     [
+      "Meta",
+      218402.0,
+      3245
+     ],
+     [
+      "Uber",
+      215000.0,
+      382
+     ],
+     [
+      "Anthropic Pbc",
+      213512.0,
+      110
+     ],
+     [
+      "Salesforce",
+      210000.0,
+      1162
+     ],
+     [
+      "Social Finance",
+      210000.0,
+      123
+     ],
+     [
+      "Zoox",
+      207000.0,
+      143
+     ],
+     [
+      "Ebay",
+      205697.0,
+      345
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2142,
+   "seconds": 1.1
+  },
+  {
+   "id": "q017",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT to_char(decision_date, 'YYYY-MM') AS month, count(*) AS certified_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified' GROUP BY to_char(decision_date, 'YYYY-MM') ORDER BY certified_count DESC, month LIMIT 1",
+   "got": {
+    "columns": [
+     "month",
+     "certified_count"
+    ],
+    "rows": [
+     [
+      "2026-05",
+      73962
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2097,
+   "seconds": 1.3
+  },
+  {
+   "id": "q018",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY worksite_city, worksite_state HAVING count(*) >= 20 ORDER BY lca_count DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "lca_count",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "Seattle",
+      "WA",
+      1642,
+      129000.0
+     ],
+     [
+      "New York",
+      "NY",
+      957,
+      141900.0
+     ],
+     [
+      "Bellevue",
+      "WA",
+      661,
+      133500.0
+     ],
+     [
+      "Austin",
+      "TX",
+      561,
+      121500.0
+     ],
+     [
+      "Menlo Park",
+      "CA",
+      468,
+      186200.0
+     ],
+     [
+      "San Jose",
+      "CA",
+      459,
+      155000.0
+     ],
+     [
+      "San Francisco",
+      "CA",
+      382,
+      149365.0
+     ],
+     [
+      "Irving",
+      "TX",
+      363,
+      91000.0
+     ],
+     [
+      "Plano",
+      "TX",
+      317,
+      91000.0
+     ],
+     [
+      "Redmond",
+      "WA",
+      309,
+      132656.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2174,
+   "seconds": 1.1
+  },
+  {
+   "id": "q019",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS certified_lcaps, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok' AND pw_wage_level = 1)) AS median_level_1_wage FROM h1b_filings WHERE fiscal_year = 2026 AND company IN ('Amazon', 'Google', 'Microsoft', 'Meta', 'Apple') AND soc_code = '15-1252' GROUP BY company ORDER BY certified_lcaps DESC",
+   "got": {
+    "columns": [
+     "company",
+     "certified_lcaps",
+     "level_1_share",
+     "median_level_1_wage"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      12972,
+      26.2,
+      129000.0
+     ],
+     [
+      "Google",
+      5828,
+      2,
+      151500.0
+     ],
+     [
+      "Microsoft",
+      3836,
+      8.7,
+      133500.0
+     ],
+     [
+      "Meta",
+      3245,
+      33.7,
+      188237.0
+     ],
+     [
+      "Apple",
+      2704,
+      8.6,
+      149365.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2216,
+   "seconds": 1.2
+  },
+  {
+   "id": "q020",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok'))::integer AS median_wage, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code LIKE '15-%' GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count",
+     "median_wage",
+     "level_1_share"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      151280,
+      145642,
+      13.4
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      36915,
+      121561,
+      4.1
+     ],
+     [
+      "15-2051",
+      "Data Scientists",
+      32923,
+      127700,
+      17.8
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      16287,
+      108680,
+      9
+     ],
+     [
+      "15-1251",
+      "Computer Programmers",
+      13960,
+      96637,
+      9.4
+     ],
+     [
+      "15-1211",
+      "Computer Systems Analysts",
+      11147,
+      113000,
+      8.8
+     ],
+     [
+      "15-2031",
+      "Operations Research Analysts",
+      6262,
+      117460,
+      20.2
+     ],
+     [
+      "15-1244",
+      "Network and Computer Systems Administrators",
+      5542,
+      102000,
+      10.7
+     ],
+     [
+      "15-1242",
+      "Database Administrators",
+      5477,
+      113864,
+      10.8
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      5181,
+      191000,
+      17
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2217,
+   "seconds": 1.4
+  },
+  {
+   "id": "q001",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_city = 'Seattle' AND worksite_state = 'WA' GROUP BY company ORDER BY lca_count DESC, company LIMIT 5",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      3969
+     ],
+     [
+      "Google",
+      335
+     ],
+     [
+      "Apple",
+      273
+     ],
+     [
+      "Meta",
+      181
+     ],
+     [
+      "Expedia",
+      176
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2104,
+   "seconds": 1.0
+  },
+  {
+   "id": "q002",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok'))::integer AS median_wage FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND worksite_state = 'CA' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      1,
+      146307
+     ],
+     [
+      2,
+      177900
+     ],
+     [
+      3,
+      200000
+     ],
+     [
+      4,
+      226158
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 2,
+   "tokens": 4461,
+   "seconds": 2.0
+  },
+  {
+   "id": "q003",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT fiscal_year, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year IN (2024, 2025) GROUP BY fiscal_year ORDER BY fiscal_year",
+   "got": {
+    "columns": [
+     "fiscal_year",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      2024,
+      21163
+     ],
+     [
+      2025,
+      22758
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2080,
+   "seconds": 1.0
+  },
+  {
+   "id": "q004",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(100.0 * count(*) FILTER (WHERE pw_wage_level >= 3) / count(pw_wage_level), 1) AS share_l3_plus, count(pw_wage_level) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY company HAVING count(pw_wage_level) >= 50 ORDER BY share_l3_plus DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "share_l3_plus",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Equifax",
+      100,
+      57
+     ],
+     [
+      "Fujitsu North America",
+      100,
+      63
+     ],
+     [
+      "Publix Super Markets",
+      100,
+      69
+     ],
+     [
+      "Vanguard Group",
+      100,
+      56
+     ],
+     [
+      "Capital One",
+      99.2,
+      380
+     ],
+     [
+      "Block",
+      99,
+      102
+     ],
+     [
+      "Wells Fargo Bank",
+      99,
+      300
+     ],
+     [
+      "Fiserv Solutions",
+      98,
+      98
+     ],
+     [
+      "Target Enterprise",
+      97.9,
+      95
+     ],
+     [
+      "Verizon Data Services",
+      97.9,
+      141
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2188,
+   "seconds": 1.3
+  },
+  {
+   "id": "q005",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)) AS median_wage, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2025 AND soc_code = '15-2051' AND worksite_state = 'TX' AND wage_flag = 'ok' GROUP BY worksite_city HAVING count(*) >= 20 ORDER BY median_wage DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "median_wage",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Round Rock",
+      141709.0,
+      55
+     ],
+     [
+      "Georgetown",
+      122265.0,
+      34
+     ],
+     [
+      "Austin",
+      121300.0,
+      735
+     ],
+     [
+      "Prosper",
+      120307.0,
+      38
+     ],
+     [
+      "Plano",
+      112083.0,
+      552
+     ],
+     [
+      "Westlake",
+      110822.0,
+      67
+     ],
+     [
+      "Leander",
+      110000.0,
+      83
+     ],
+     [
+      "Dallas",
+      105000.0,
+      526
+     ],
+     [
+      "Celina",
+      101080.0,
+      32
+     ],
+     [
+      "Liberty Hill",
+      100339.0,
+      23
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2149,
+   "seconds": 1.1
+  },
+  {
+   "id": "q006",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) AS certified_lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "certified_lca_count"
+    ],
+    "rows": [
+     [
+      492941
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2055,
+   "seconds": 0.6
+  },
+  {
+   "id": "q007",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(DISTINCT company) FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified'",
+   "got": {
+    "columns": [
+     "count"
+    ],
+    "rows": [
+     [
+      15796
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2070,
+   "seconds": 1.1
+  },
+  {
+   "id": "q008",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_state AS state, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND worksite_state IS NOT NULL GROUP BY worksite_state ORDER BY lca_count DESC, worksite_state LIMIT 10",
+   "got": {
+    "columns": [
+     "state",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "CA",
+      96352
+     ],
+     [
+      "TX",
+      73530
+     ],
+     [
+      "NY",
+      41752
+     ],
+     [
+      "WA",
+      33315
+     ],
+     [
+      "NJ",
+      22653
+     ],
+     [
+      "IL",
+      20218
+     ],
+     [
+      "NC",
+      19335
+     ],
+     [
+      "GA",
+      17929
+     ],
+     [
+      "MA",
+      16847
+     ],
+     [
+      "FL",
+      15382
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2087,
+   "seconds": 1.0
+  },
+  {
+   "id": "q009",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_offered_wage FROM h1b_filings WHERE company = 'Google' AND soc_code = '15-1252' AND fiscal_year = 2026",
+   "got": {
+    "columns": [
+     "median_offered_wage"
+    ],
+    "rows": [
+     [
+      200000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 2,
+   "tokens": 4328,
+   "seconds": 2.0
+  },
+  {
+   "id": "q010",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT count(*) AS denied_count FROM lca_cases WHERE fiscal_year = 2026 AND case_status = 'denied' AND visa_class = 'H-1B'",
+   "got": {
+    "columns": [
+     "denied_count"
+    ],
+    "rows": [
+     [
+      2549
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2061,
+   "seconds": 0.7
+  },
+  {
+   "id": "q011",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS lca_count FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY company ORDER BY lca_count DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      2822
+     ],
+     [
+      "Meta",
+      884
+     ],
+     [
+      "Walmart",
+      310
+     ],
+     [
+      "Microsoft",
+      308
+     ],
+     [
+      "Deloitte",
+      306
+     ],
+     [
+      "ByteDance",
+      173
+     ],
+     [
+      "Tt Commerce And Global Services",
+      95
+     ],
+     [
+      "Apple",
+      94
+     ],
+     [
+      "Doordash",
+      88
+     ],
+     [
+      "Stripe",
+      80
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2102,
+   "seconds": 1.0
+  },
+  {
+   "id": "q012",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND ((worksite_city = 'Seattle' AND worksite_state = 'WA') OR (worksite_city = 'San Francisco' AND worksite_state = 'CA') OR (worksite_city = 'New York' AND worksite_state = 'NY') OR (worksite_city = 'Austin' AND worksite_state = 'TX')) GROUP BY worksite_city, worksite_state ORDER BY median_wage DESC",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "San Francisco",
+      "CA",
+      202056.0
+     ],
+     [
+      "New York",
+      "NY",
+      180000.0
+     ],
+     [
+      "Seattle",
+      "WA",
+      171300.0
+     ],
+     [
+      "Austin",
+      "TX",
+      143000.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2202,
+   "seconds": 1.1
+  },
+  {
+   "id": "q013",
+   "passed": true,
+   "reason": "",
+   "sql": "WITH counts_2024 AS (SELECT company, count(*) AS c2024 FROM h1b_filings WHERE fiscal_year = 2024 AND soc_code = '15-1252' GROUP BY company HAVING count(*) >= 100), counts_2026 AS (SELECT company, count(*) AS c2026 FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' GROUP BY company) SELECT t24.company, t24.c2024, t26.c2026, round(100.0 * (t26.c2026 - t24.c2024) / t24.c2024, 1) AS growth_pct FROM counts_2024 t24 JOIN counts_2026 t26 ON t24.company = t26.company ORDER BY growth_pct DESC, t24.company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "c2024",
+     "c2026",
+     "growth_pct"
+    ],
+    "rows": [
+     [
+      "NVIDIA",
+      460,
+      1215,
+      164.1
+     ],
+     [
+      "Waymo",
+      110,
+      252,
+      129.1
+     ],
+     [
+      "Capital One",
+      274,
+      613,
+      123.7
+     ],
+     [
+      "Citi",
+      292,
+      639,
+      118.8
+     ],
+     [
+      "Accenture",
+      122,
+      264,
+      116.4
+     ],
+     [
+      "Deloitte",
+      1184,
+      2385,
+      101.4
+     ],
+     [
+      "Apple",
+      1478,
+      2704,
+      82.9
+     ],
+     [
+      "Infinite Computer Solutions",
+      100,
+      182,
+      82
+     ],
+     [
+      "Cisco",
+      382,
+      663,
+      73.6
+     ],
+     [
+      "General Motors",
+      196,
+      329,
+      67.9
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2284,
+   "seconds": 2.0
+  },
+  {
+   "id": "q014",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT pw_wage_level, count(*) AS lca_count, round(100.0 * count(*) / NULLIF(sum(count(*)) OVER (), 0), 1) AS percentage FROM h1b_filings WHERE company = 'Microsoft' AND fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified' AND pw_wage_level IS NOT NULL GROUP BY pw_wage_level ORDER BY pw_wage_level",
+   "got": {
+    "columns": [
+     "pw_wage_level",
+     "lca_count",
+     "percentage"
+    ],
+    "rows": [
+     [
+      1,
+      308,
+      8.7
+     ],
+     [
+      2,
+      1530,
+      43
+     ],
+     [
+      3,
+      1261,
+      35.5
+     ],
+     [
+      4,
+      457,
+      12.9
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2141,
+   "seconds": 1.2
+  },
+  {
+   "id": "q015",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count FROM h1b_filings WHERE company = 'Amazon' AND fiscal_year = 2026 GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      12972
+     ],
+     [
+      "15-2051",
+      "Business Intelligence Analysts",
+      2423
+     ],
+     [
+      "11-3021",
+      "Computer and Information Systems Managers",
+      1522
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      1340
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      1260
+     ],
+     [
+      "11-3071",
+      "Supply Chain Managers",
+      827
+     ],
+     [
+      "13-1082",
+      "Project Management Specialists",
+      500
+     ],
+     [
+      "13-2051",
+      "Financial and Investment Analysts",
+      464
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      397
+     ],
+     [
+      "17-2112",
+      "Industrial Engineers",
+      371
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2099,
+   "seconds": 1.0
+  },
+  {
+   "id": "q016",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND case_status = 'certified' GROUP BY company HAVING count(*) >= 100 ORDER BY median_wage DESC, company LIMIT 10",
+   "got": {
+    "columns": [
+     "company",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "Netflix",
+      255653.0
+     ],
+     [
+      "Roblox",
+      255200.0
+     ],
+     [
+      "ByteDance",
+      226819.0
+     ],
+     [
+      "Meta",
+      218402.0
+     ],
+     [
+      "Uber",
+      215000.0
+     ],
+     [
+      "Anthropic Pbc",
+      213512.0
+     ],
+     [
+      "Salesforce",
+      210000.0
+     ],
+     [
+      "Social Finance",
+      210000.0
+     ],
+     [
+      "Zoox",
+      207000.0
+     ],
+     [
+      "Ebay",
+      205697.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2142,
+   "seconds": 1.2
+  },
+  {
+   "id": "q017",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT to_char(decision_date, 'YYYY-MM') AS certification_month, count(*) AS certified_count FROM h1b_filings WHERE fiscal_year = 2026 AND case_status = 'certified' GROUP BY certification_month ORDER BY certified_count DESC, certification_month LIMIT 1",
+   "got": {
+    "columns": [
+     "certification_month",
+     "certified_count"
+    ],
+    "rows": [
+     [
+      "2026-05",
+      73962
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2091,
+   "seconds": 1.0
+  },
+  {
+   "id": "q018",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT worksite_city, worksite_state, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok')) AS median_wage FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1 GROUP BY worksite_city, worksite_state HAVING count(*) >= 20 ORDER BY lca_count DESC, worksite_city LIMIT 10",
+   "got": {
+    "columns": [
+     "worksite_city",
+     "worksite_state",
+     "lca_count",
+     "median_wage"
+    ],
+    "rows": [
+     [
+      "Seattle",
+      "WA",
+      1642,
+      129000.0
+     ],
+     [
+      "New York",
+      "NY",
+      957,
+      141900.0
+     ],
+     [
+      "Bellevue",
+      "WA",
+      661,
+      133500.0
+     ],
+     [
+      "Austin",
+      "TX",
+      561,
+      121500.0
+     ],
+     [
+      "Menlo Park",
+      "CA",
+      468,
+      186200.0
+     ],
+     [
+      "San Jose",
+      "CA",
+      459,
+      155000.0
+     ],
+     [
+      "San Francisco",
+      "CA",
+      382,
+      149365.0
+     ],
+     [
+      "Irving",
+      "TX",
+      363,
+      91000.0
+     ],
+     [
+      "Plano",
+      "TX",
+      317,
+      91000.0
+     ],
+     [
+      "Redmond",
+      "WA",
+      309,
+      132656.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2174,
+   "seconds": 1.2
+  },
+  {
+   "id": "q019",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT company, count(*) AS certified_lcating, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok' AND pw_wage_level = 1)) AS median_wage_level_1 FROM h1b_filings WHERE fiscal_year = 2026 AND company IN ('Amazon', 'Google', 'Microsoft', 'Meta', 'Apple') AND soc_code = '15-1252' GROUP BY company ORDER BY certified_lcating DESC",
+   "got": {
+    "columns": [
+     "company",
+     "certified_lcating",
+     "level_1_share",
+     "median_wage_level_1"
+    ],
+    "rows": [
+     [
+      "Amazon",
+      12972,
+      26.2,
+      129000.0
+     ],
+     [
+      "Google",
+      5828,
+      2,
+      151500.0
+     ],
+     [
+      "Microsoft",
+      3836,
+      8.7,
+      133500.0
+     ],
+     [
+      "Meta",
+      3245,
+      33.7,
+      188237.0
+     ],
+     [
+      "Apple",
+      2704,
+      8.6,
+      149365.0
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2221,
+   "seconds": 1.2
+  },
+  {
+   "id": "q020",
+   "passed": true,
+   "reason": "",
+   "sql": "SELECT soc_code, mode() WITHIN GROUP (ORDER BY soc_title) AS soc_title, count(*) AS lca_count, round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok'))::integer AS median_wage, round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1) / NULLIF(count(pw_wage_level), 0), 1) AS level_1_share FROM h1b_filings WHERE fiscal_year = 2026 AND soc_code LIKE '15-%' GROUP BY soc_code ORDER BY lca_count DESC, soc_code LIMIT 10",
+   "got": {
+    "columns": [
+     "soc_code",
+     "soc_title",
+     "lca_count",
+     "median_wage",
+     "level_1_share"
+    ],
+    "rows": [
+     [
+      "15-1252",
+      "Software Developers",
+      151280,
+      145642,
+      13.4
+     ],
+     [
+      "15-1299",
+      "Information Technology Project Managers",
+      36915,
+      121561,
+      4.1
+     ],
+     [
+      "15-2051",
+      "Data Scientists",
+      32923,
+      127700,
+      17.8
+     ],
+     [
+      "15-1253",
+      "Software Quality Assurance Analysts and Testers",
+      16287,
+      108680,
+      9
+     ],
+     [
+      "15-1251",
+      "Computer Programmers",
+      13960,
+      96637,
+      9.4
+     ],
+     [
+      "15-1211",
+      "Computer Systems Analysts",
+      11147,
+      113000,
+      8.8
+     ],
+     [
+      "15-2031",
+      "Operations Research Analysts",
+      6262,
+      117460,
+      20.2
+     ],
+     [
+      "15-1244",
+      "Network and Computer Systems Administrators",
+      5542,
+      102000,
+      10.7
+     ],
+     [
+      "15-1242",
+      "Database Administrators",
+      5477,
+      113864,
+      10.8
+     ],
+     [
+      "15-1221",
+      "Computer and Information Research Scientists",
+      5181,
+      191000,
+      17
+     ]
+    ],
+    "truncated": false
+   },
+   "attempts": 1,
+   "tokens": 2210,
+   "seconds": 1.5
+  }
+ ]
+}

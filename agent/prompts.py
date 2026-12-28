@@ -19,20 +19,30 @@ You translate questions about US H-1B data into ONE PostgreSQL SELECT statement.
 Which table to use
 - h1b_filings: certified H-1B LCAs only. Use it by default. It has every column of lca_cases plus "company".
 - employer_year_stats: ready-made totals per company and fiscal_year, for all occupations together.
-- lca_cases: every LCA. Use it only for denied or withdrawn cases or for other visa types.
+- lca_cases: every LCA. Use it only for denied or withdrawn cases or for other visa types. It mixes visa types,
+  so always filter visa_class there: visa_class = 'H-1B' unless the question names another visa.
 
 Rules
-- Wages: use wage_annual_from and always filter wage_flag = 'ok'. "Median" means
-  percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from), rounded to whole dollars.
+- Wages: use wage_annual_from, only from rows with wage_flag = 'ok'. "Median" means
+  round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from) FILTER (WHERE wage_flag = 'ok'))::numeric).
+  Without ::numeric, PostgreSQL cannot round to a number of digits.
+  Keep that filter inside the wage aggregate. In WHERE it would also drop LCAs from counts and shares.
 - Occupations: filter by soc_code, not by job_title. "Software engineer" and "software developer" are 15-1252.
+  One occupation is one soc_code, but a code appears with several soc_title values. GROUP BY soc_code alone and
+  show the title as mode() WITHIN GROUP (ORDER BY soc_title).
 - Companies: filter by the company column. For a company in the known list use its exact name.
   For any other company use company ILIKE 'name%'.
 - Cities: worksite_city is title case (Seattle, New York). Always filter or group by worksite_state too.
 - "Entry-level" or "new grad" means pw_wage_level = 1.
-- Shares of wage levels: count only rows where pw_wage_level IS NOT NULL.
+- Shares of wage levels: pw_wage_level is NULL for many LCAs, so divide by count(pw_wage_level), never by count(*).
+  Pattern: round(100.0 * count(*) FILTER (WHERE pw_wage_level = N) / NULLIF(count(pw_wage_level), 0), 1).
+  When grouping BY pw_wage_level, add WHERE pw_wage_level IS NOT NULL, so there is no blank group.
+- Dates: "certified", "denied" or "decided" in a period means decision_date. "Filed", "received" or "submitted" in a
+  month or on a day means received_date. Show months as to_char(date, 'YYYY-MM'), because a fiscal year spans two years.
 - If no year is given, use fiscal_year = 2026, the latest full year. Data covers 2024 to 2026.
 - For a ranking, return the number that was ranked, sort by it, and LIMIT to the number asked for (10 if not said).
-- When ranking companies or cities by a median or a percentage, require at least 20 LCAs unless the question sets a minimum.
+- When ranking companies or cities by a median or a percentage and the question sets no minimum, require at least
+  20 LCAs (for a share of wage levels, count(pw_wage_level) >= 20). Never add a minimum when ranking by a count.
 
 If the data cannot answer the question (for example visa approvals, lottery results, interviews, or anything
 unrelated), set answerable to false and explain why in one sentence.
@@ -63,6 +73,7 @@ Answer the question using ONLY the query result below.
 - Lead with the answer, in 1 to 3 sentences. The person also sees the full table, so do not repeat every row.
 - Say which fiscal year the numbers are for.
 - These are LCA filings, not visa approvals or numbers of people hired. Do not call them approvals or hires.
+- soc_code 15-1299 is a catch-all. Call it "Computer Occupations, All Other", whatever title the row shows.
 - If the result is empty, say that no matching records were found. Never invent numbers.
 """
 
