@@ -4,9 +4,12 @@
 # Mix easy lookups, rankings, thresholds, and questions with traps
 # (company aliases, wage units, "certified" vs all statuses).
 # Grading compares result sets, not SQL text, so any correct SQL is fine.
+# must_match lists the columns the agent has to get right (default: all of them). Extra columns such as
+# a count next to a ranking are nice to have, but the question did not ask for them.
 
 - id: q001
-  question: "In FY2025, which 10 companies filed the most certified H-1B LCAs for Software Developers in Seattle?"
+  must_match: [company]
+  question: "In FY2025, which 5 companies filed the most certified H-1B LCAs for Software Developers in Seattle?"
   sql: |
     SELECT company, count(*) AS lca_count
     FROM h1b_filings
@@ -15,10 +18,11 @@
       AND worksite_state = 'WA' AND worksite_city = 'Seattle'
     GROUP BY company
     ORDER BY lca_count DESC, company
-    LIMIT 10;
-  notes: "Trap: city casing; 'Software Developers' maps to SOC 15-1252."
+    LIMIT 5;
+  notes: "Trap: city casing; Software Developers is SOC 15-1252. Top 5, because places 10 and 11 are tied."
 
 - id: q002
+  must_match: [pw_wage_level, median_wage]
   question: "What was the median yearly offered wage for Software Developers in California in FY2025, by prevailing wage level?"
   sql: |
     SELECT pw_wage_level,
@@ -44,6 +48,7 @@
   notes: "Trap: Amazon files under several legal entities; parent_company groups them."
 
 - id: q004
+  must_match: [company]
   question: "Among companies with at least 50 certified H-1B LCAs for Software Developers in FY2025, which 10 had the highest share at wage level III or above?"
   sql: |
     SELECT company,
@@ -60,6 +65,7 @@
   notes: "Relevant to the FY2027 weighted lottery: higher level = more lottery entries. Level II+ was too common (many ties at 100%), so this uses III+."
 
 - id: q005
+  must_match: [worksite_city]
   question: "Which 10 Texas cities had the highest median offered wage for Data Scientists in FY2025 (at least 20 LCAs)?"
   sql: |
     SELECT worksite_city,
@@ -92,6 +98,7 @@
     WHERE fiscal_year = 2026 AND soc_code = '15-1252';
 
 - id: q008
+  must_match: [worksite_state]
   question: "Which 10 states had the most certified H-1B LCAs in FY2026?"
   sql: |
     SELECT worksite_state, count(*) AS lca_count
@@ -118,6 +125,7 @@
       AND case_status = 'denied';
 
 - id: q011
+  must_match: [company]
   question: "Which 10 companies filed the most entry-level (wage level I) certified H-1B LCAs for Software Developers in FY2026?"
   sql: |
     SELECT company, count(*) AS lca_count
@@ -129,6 +137,7 @@
   notes: "Entry-level = pw_wage_level 1."
 
 - id: q012
+  must_match: [worksite_city, median_wage]
   question: "Compare the median yearly offered wage for Software Developers in Seattle, San Francisco, New York and Austin in FY2026."
   sql: |
     SELECT worksite_city,
@@ -143,6 +152,7 @@
   notes: "Trap: match city and state together; other states also have an Austin."
 
 - id: q013
+  must_match: [company]
   question: "Among companies with at least 100 certified H-1B LCAs for Software Developers in FY2024, which 10 grew the most by FY2026 in percent?"
   sql: |
     WITH per_year AS (
@@ -162,6 +172,7 @@
   notes: "The threshold keeps tiny companies (1 -> 5 LCAs) out of the ranking."
 
 - id: q014
+  must_match: [pw_wage_level, lca_count]
   question: "How were Microsoft's certified H-1B LCAs for Software Developers in FY2026 split across wage levels?"
   sql: |
     SELECT pw_wage_level,
@@ -175,6 +186,7 @@
   notes: "Shares are among LCAs that have a wage level."
 
 - id: q015
+  must_match: [soc_code]
   question: "Which 10 occupations did Amazon file the most certified H-1B LCAs for in FY2026?"
   sql: |
     SELECT soc_code,
@@ -188,6 +200,7 @@
   notes: "Trap: one soc_code can cover several titles, so group by the code and show the most common title."
 
 - id: q016
+  must_match: [company]
   question: "Among companies with at least 100 certified H-1B LCAs for Software Developers in FY2026, which 10 had the highest median yearly offered wage?"
   sql: |
     SELECT company,
@@ -201,6 +214,7 @@
     LIMIT 10;
 
 - id: q017
+  must_match: [month]
   question: "In which month of FY2026 were the most H-1B LCAs certified?"
   sql: |
     SELECT to_char(decision_date, 'YYYY-MM') AS month, count(*) AS lca_count
@@ -209,3 +223,51 @@
     GROUP BY month
     ORDER BY lca_count DESC
     LIMIT 1;
+
+- id: q018
+  must_match: [worksite_city, median_wage]
+  question: "Which 10 cities had the most wage level I certified H-1B LCAs for Software Developers in FY2026, and what was the median yearly offered wage for them in each city?"
+  sql: |
+    SELECT worksite_city, worksite_state,
+           count(*) AS lca_count,
+           round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252'
+      AND pw_wage_level = 1 AND wage_flag = 'ok'
+    GROUP BY worksite_city, worksite_state
+    ORDER BY lca_count DESC, worksite_city
+    LIMIT 10;
+  notes: "Group by city and state together, because city names repeat across states."
+
+- id: q019
+  question: "Compare Amazon, Google, Microsoft, Meta and Apple in FY2026: certified H-1B LCAs for Software Developers, the share at wage level I, and the median yearly offered wage at level I."
+  sql: |
+    SELECT company,
+           count(*) AS lca_count,
+           round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1)
+                 / count(*) FILTER (WHERE pw_wage_level IS NOT NULL), 1) AS level_1_pct,
+           round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)
+                 FILTER (WHERE pw_wage_level = 1 AND wage_flag = 'ok'))::numeric, 0) AS level_1_median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252'
+      AND company IN ('Amazon', 'Google', 'Microsoft', 'Meta', 'Apple')
+    GROUP BY company
+    ORDER BY lca_count DESC;
+  notes: "The share uses only LCAs that have a wage level."
+
+- id: q020
+  must_match: [soc_code, median_wage, level_1_pct]
+  question: "Which 10 computer occupations (SOC codes starting with 15-) had the most certified H-1B LCAs in FY2026, with the median yearly offered wage and the share at wage level I?"
+  sql: |
+    SELECT soc_code,
+           mode() WITHIN GROUP (ORDER BY soc_title) AS occupation,
+           count(*) AS lca_count,
+           round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)
+                 FILTER (WHERE wage_flag = 'ok'))::numeric, 0) AS median_wage,
+           round(100.0 * count(*) FILTER (WHERE pw_wage_level = 1)
+                 / count(*) FILTER (WHERE pw_wage_level IS NOT NULL), 1) AS level_1_pct
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code LIKE '15-%'
+    GROUP BY soc_code
+    ORDER BY lca_count DESC
+    LIMIT 10;

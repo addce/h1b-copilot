@@ -24,26 +24,6 @@
       [
         "Expedia",
         176
-      ],
-      [
-        "Uber",
-        112
-      ],
-      [
-        "Nordstrom",
-        109
-      ],
-      [
-        "Doordash",
-        94
-      ],
-      [
-        "Stripe",
-        67
-      ],
-      [
-        "Docusign",
-        59
       ]
     ]
   },
@@ -601,6 +581,197 @@
       [
         "2026-05",
         73962
+      ]
+    ]
+  },
+  "q018": {
+    "columns": [
+      "worksite_city",
+      "worksite_state",
+      "lca_count",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "Seattle",
+        "WA",
+        1642,
+        129000
+      ],
+      [
+        "New York",
+        "NY",
+        957,
+        141900
+      ],
+      [
+        "Bellevue",
+        "WA",
+        661,
+        133500
+      ],
+      [
+        "Austin",
+        "TX",
+        560,
+        121500
+      ],
+      [
+        "Menlo Park",
+        "CA",
+        468,
+        186200
+      ],
+      [
+        "San Jose",
+        "CA",
+        459,
+        155000
+      ],
+      [
+        "San Francisco",
+        "CA",
+        380,
+        149365
+      ],
+      [
+        "Irving",
+        "TX",
+        363,
+        91000
+      ],
+      [
+        "Plano",
+        "TX",
+        317,
+        91000
+      ],
+      [
+        "Redmond",
+        "WA",
+        309,
+        132656
+      ]
+    ]
+  },
+  "q019": {
+    "columns": [
+      "company",
+      "lca_count",
+      "level_1_pct",
+      "level_1_median_wage"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        12972,
+        26.2,
+        129000
+      ],
+      [
+        "Google",
+        5828,
+        2,
+        151500
+      ],
+      [
+        "Microsoft",
+        3836,
+        8.7,
+        133500
+      ],
+      [
+        "Meta",
+        3245,
+        33.7,
+        188237
+      ],
+      [
+        "Apple",
+        2704,
+        8.6,
+        149365
+      ]
+    ]
+  },
+  "q020": {
+    "columns": [
+      "soc_code",
+      "occupation",
+      "lca_count",
+      "median_wage",
+      "level_1_pct"
+    ],
+    "rows": [
+      [
+        "15-1252",
+        "Software Developers",
+        151280,
+        145642,
+        13.4
+      ],
+      [
+        "15-1299",
+        "Information Technology Project Managers",
+        36915,
+        121561,
+        4.1
+      ],
+      [
+        "15-2051",
+        "Data Scientists",
+        32923,
+        127700,
+        17.8
+      ],
+      [
+        "15-1253",
+        "Software Quality Assurance Analysts and Testers",
+        16287,
+        108680,
+        9
+      ],
+      [
+        "15-1251",
+        "Computer Programmers",
+        13960,
+        96637,
+        9.4
+      ],
+      [
+        "15-1211",
+        "Computer Systems Analysts",
+        11147,
+        113000,
+        8.8
+      ],
+      [
+        "15-2031",
+        "Operations Research Analysts",
+        6262,
+        117460,
+        20.2
+      ],
+      [
+        "15-1244",
+        "Network and Computer Systems Administrators",
+        5542,
+        102000,
+        10.7
+      ],
+      [
+        "15-1242",
+        "Database Administrators",
+        5477,
+        113864,
+        10.8
+      ],
+      [
+        "15-1221",
+        "Computer and Information Research Scientists",
+        5181,
+        191000,
+        17
       ]
     ]
   }

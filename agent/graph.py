@@ -45,8 +45,9 @@ def _tokens(message) -> int:
     return (getattr(message, "usage_metadata", None) or {}).get("total_tokens", 0)
 
 
-def build_graph(llm, system_prompt=sql_system_prompt, run=run_query):
-    """llm and run are parameters so the tests can pass in fakes."""
+def build_graph(llm, system_prompt=sql_system_prompt, run=run_query, with_answer=True):
+    """llm and run are parameters so the tests can pass in fakes.
+    with_answer=False stops after the query; scoring only needs the result table."""
     writer = llm.with_structured_output(SQLDraft, include_raw=True)
 
     def write_sql(state: State) -> State:
@@ -107,7 +108,9 @@ def build_graph(llm, system_prompt=sql_system_prompt, run=run_query):
         return retry_or_give_up(state) if state["error"] else "run_sql"
 
     def after_run(state: State) -> str:
-        return retry_or_give_up(state) if state["error"] else "write_answer"
+        if state["error"]:
+            return retry_or_give_up(state)
+        return "write_answer" if with_answer else END
 
     graph = StateGraph(State)
     graph.add_node("write_sql", write_sql)
@@ -117,7 +120,7 @@ def build_graph(llm, system_prompt=sql_system_prompt, run=run_query):
     graph.add_edge(START, "write_sql")
     graph.add_conditional_edges("write_sql", after_write, ["write_sql", "check_sql", "write_answer", END])
     graph.add_conditional_edges("check_sql", after_check, ["write_sql", "run_sql", "write_answer"])
-    graph.add_conditional_edges("run_sql", after_run, ["write_sql", "write_answer"])
+    graph.add_conditional_edges("run_sql", after_run, ["write_sql", "write_answer", END])
     graph.add_edge("write_answer", END)
     return graph.compile()
 

@@ -1,0 +1,2 @@
+time,model,passed,total,accuracy_pct,avg_seconds,tokens,note
+2026-12-28 14:17,gemini-3.5-flash-lite,16,20,80.0,1.2,39422,baseline

@@ -12,7 +12,7 @@ SQL_DIR ?= /db
 
 RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
 
-.PHONY: help install db schema transform load roles load-data test golden ask psql reset
+.PHONY: help install db schema transform load roles load-data test golden ask score psql reset
 
 help:
 	@echo "make install    install Python dependencies"
@@ -20,6 +20,7 @@ help:
 	@echo "make test       run unit tests"
 	@echo "make golden     run the 20 golden questions"
 	@echo "make ask Q=\"...\"  ask the AI agent a question"
+	@echo "make score      grade the agent on the golden questions"
 	@echo "make psql       open a SQL shell"
 	@echo "make reset      delete the database volume (all loaded data)"
 
@@ -58,6 +59,9 @@ golden:
 
 ask:
 	@$(PY) -m agent.cli "$$Q"
+
+score:
+	@$(PY) -m eval.score_agent $(if $(Q),--only $(Q)) $(if $(N),--repeat $(N)) $(if $(NOTE),--note "$(NOTE)")
 
 psql:
 	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
