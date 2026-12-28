@@ -1,8 +1,9 @@
-# Golden set seed for the text-to-SQL agent (week 5 grows this to 50-100).
-# Week 1 task: write 15 more yourself, run every SQL, and paste the real result into `expected`.
-# Rule of thumb: mix easy lookups, aggregations, rankings with thresholds, and questions with traps
+# Golden set for the text-to-SQL agent: real questions with SQL that is known to be right.
+# Run "make golden" to execute every SQL; the real answers are saved in golden_results.json.
+# Week 1 goal: 20 questions. Week 5 grows this to 50-100.
+# Mix easy lookups, rankings, thresholds, and questions with traps
 # (company aliases, wage units, "certified" vs all statuses).
-# Grading later compares result sets, not SQL text, so any correct SQL is fine.
+# Grading compares result sets, not SQL text, so any correct SQL is fine.
 
 - id: q001
   question: "In FY2025, which 10 companies filed the most certified H-1B LCAs for Software Developers in Seattle?"
@@ -15,7 +16,6 @@
     GROUP BY company
     ORDER BY lca_count DESC, company
     LIMIT 10;
-  expected: null   # fill in after running
   notes: "Trap: city casing; 'Software Developers' maps to SOC 15-1252."
 
 - id: q002
@@ -32,7 +32,6 @@
       AND pw_wage_level IS NOT NULL
     GROUP BY pw_wage_level
     ORDER BY pw_wage_level;
-  expected: null
   notes: "Trap: must use wage_annual_from (not wage_from) and filter wage_flag = 'ok'."
 
 - id: q003
@@ -42,7 +41,6 @@
     FROM employer_year_stats
     WHERE company = 'Amazon' AND fiscal_year IN (2024, 2025)
     ORDER BY fiscal_year;
-  expected: null
   notes: "Trap: Amazon files under several legal entities; parent_company groups them."
 
 - id: q004
@@ -59,7 +57,6 @@
     HAVING count(*) >= 50
     ORDER BY share_level_3_plus DESC, lca_count DESC
     LIMIT 10;
-  expected: null
   notes: "Relevant to the FY2027 weighted lottery: higher level = more lottery entries. Level II+ was too common (many ties at 100%), so this uses III+."
 
 - id: q005
@@ -77,5 +74,45 @@
     HAVING count(*) >= 20
     ORDER BY median_wage DESC
     LIMIT 10;
-  expected: null
   notes: "Data Scientists = SOC 15-2051."
+
+- id: q006
+  question: "How many certified H-1B LCAs were there in FY2026?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026;
+  notes: "Warm-up. h1b_filings already keeps only certified H-1B rows."
+  
+- id: q007
+  question: "How many different companies filed certified H-1B LCAs for Software Developers in FY2026?"
+  sql: |
+    SELECT count(DISTINCT company) AS companies
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252';
+
+- id: q008
+  question: "Which 10 states had the most certified H-1B LCAs in FY2026?"
+  sql: |
+    SELECT worksite_state, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026
+    GROUP BY worksite_state
+    ORDER BY lca_count DESC
+    LIMIT 10;
+
+- id: q009
+  question: "What was Google's median yearly offered wage for Software Developers in FY2026?"
+  sql: |
+    SELECT round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE company = 'Google' AND fiscal_year = 2026
+      AND soc_code = '15-1252' AND wage_flag = 'ok';
+
+- id: q010
+  question: "How many H-1B LCAs were denied in FY2026?"
+  sql: |
+    SELECT count(*) AS denied
+    FROM lca_cases
+    WHERE fiscal_year = 2026 AND visa_class = 'H-1B'
+      AND case_status = 'denied';

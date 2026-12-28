@@ -1,0 +1,301 @@
+{
+  "q001": {
+    "columns": [
+      "company",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        3969
+      ],
+      [
+        "Google",
+        335
+      ],
+      [
+        "Apple",
+        273
+      ],
+      [
+        "Meta",
+        181
+      ],
+      [
+        "Expedia",
+        176
+      ],
+      [
+        "Uber",
+        112
+      ],
+      [
+        "Nordstrom",
+        109
+      ],
+      [
+        "Doordash",
+        94
+      ],
+      [
+        "Stripe",
+        67
+      ],
+      [
+        "Docusign",
+        59
+      ]
+    ]
+  },
+  "q002": {
+    "columns": [
+      "pw_wage_level",
+      "lca_count",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        1,
+        3012,
+        146307
+      ],
+      [
+        2,
+        9601,
+        177900
+      ],
+      [
+        3,
+        6071,
+        200000
+      ],
+      [
+        4,
+        5274,
+        226158
+      ]
+    ]
+  },
+  "q003": {
+    "columns": [
+      "fiscal_year",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        2024,
+        21163
+      ],
+      [
+        2025,
+        22758
+      ]
+    ]
+  },
+  "q004": {
+    "columns": [
+      "company",
+      "lca_count",
+      "share_level_3_plus"
+    ],
+    "rows": [
+      [
+        "Publix Super Markets",
+        69,
+        1
+      ],
+      [
+        "Fujitsu North America",
+        63,
+        1
+      ],
+      [
+        "Equifax",
+        57,
+        1
+      ],
+      [
+        "Vanguard Group",
+        56,
+        1
+      ],
+      [
+        "Capital One",
+        380,
+        0.992
+      ],
+      [
+        "Wells Fargo Bank",
+        300,
+        0.99
+      ],
+      [
+        "Block",
+        102,
+        0.99
+      ],
+      [
+        "Fiserv Solutions",
+        98,
+        0.98
+      ],
+      [
+        "Verizon Data Services",
+        141,
+        0.979
+      ],
+      [
+        "Target Enterprise",
+        95,
+        0.979
+      ]
+    ]
+  },
+  "q005": {
+    "columns": [
+      "worksite_city",
+      "lca_count",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "Round Rock",
+        55,
+        141709
+      ],
+      [
+        "Georgetown",
+        34,
+        122265
+      ],
+      [
+        "Austin",
+        735,
+        121300
+      ],
+      [
+        "Prosper",
+        38,
+        120307
+      ],
+      [
+        "Plano",
+        552,
+        112083
+      ],
+      [
+        "Westlake",
+        67,
+        110822
+      ],
+      [
+        "Leander",
+        83,
+        110000
+      ],
+      [
+        "Dallas",
+        526,
+        105000
+      ],
+      [
+        "Celina",
+        32,
+        101080
+      ],
+      [
+        "Liberty Hill",
+        23,
+        100339
+      ]
+    ]
+  },
+  "q006": {
+    "columns": [
+      "lca_count"
+    ],
+    "rows": [
+      [
+        492941
+      ]
+    ]
+  },
+  "q007": {
+    "columns": [
+      "companies"
+    ],
+    "rows": [
+      [
+        15796
+      ]
+    ]
+  },
+  "q008": {
+    "columns": [
+      "worksite_state",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "CA",
+        96352
+      ],
+      [
+        "TX",
+        73530
+      ],
+      [
+        "NY",
+        41752
+      ],
+      [
+        "WA",
+        33315
+      ],
+      [
+        "NJ",
+        22653
+      ],
+      [
+        "IL",
+        20218
+      ],
+      [
+        "NC",
+        19335
+      ],
+      [
+        "GA",
+        17929
+      ],
+      [
+        "MA",
+        16847
+      ],
+      [
+        "FL",
+        15382
+      ]
+    ]
+  },
+  "q009": {
+    "columns": [
+      "median_wage"
+    ],
+    "rows": [
+      [
+        200000
+      ]
+    ]
+  },
+  "q010": {
+    "columns": [
+      "denied"
+    ],
+    "rows": [
+      [
+        2549
+      ]
+    ]
+  }
+}

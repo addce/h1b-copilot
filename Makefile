@@ -12,7 +12,7 @@ SQL_DIR ?= /db
 
 RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
 
-.PHONY: help install db schema transform load roles load-data test psql reset
+.PHONY: help install db schema transform load roles load-data test golden psql reset
 
 help:
 	@echo "make install    install Python dependencies"
@@ -50,6 +50,9 @@ load-data: db schema transform load roles
 
 test:
 	$(PY) -m pytest -q
+
+golden:
+	@$(PY) -m eval.run_golden $(if $(Q),--only $(Q))
 
 psql:
 	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
