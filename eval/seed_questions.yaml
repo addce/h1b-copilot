@@ -83,7 +83,7 @@
     FROM h1b_filings
     WHERE fiscal_year = 2026;
   notes: "Warm-up. h1b_filings already keeps only certified H-1B rows."
-  
+
 - id: q007
   question: "How many different companies filed certified H-1B LCAs for Software Developers in FY2026?"
   sql: |
@@ -116,3 +116,96 @@
     FROM lca_cases
     WHERE fiscal_year = 2026 AND visa_class = 'H-1B'
       AND case_status = 'denied';
+
+- id: q011
+  question: "Which 10 companies filed the most entry-level (wage level I) certified H-1B LCAs for Software Developers in FY2026?"
+  sql: |
+    SELECT company, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND pw_wage_level = 1
+    GROUP BY company
+    ORDER BY lca_count DESC, company
+    LIMIT 10;
+  notes: "Entry-level = pw_wage_level 1."
+
+- id: q012
+  question: "Compare the median yearly offered wage for Software Developers in Seattle, San Francisco, New York and Austin in FY2026."
+  sql: |
+    SELECT worksite_city,
+           count(*) AS lca_count,
+           round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND wage_flag = 'ok'
+      AND (worksite_city, worksite_state) IN
+          (('Seattle', 'WA'), ('San Francisco', 'CA'), ('New York', 'NY'), ('Austin', 'TX'))
+    GROUP BY worksite_city
+    ORDER BY median_wage DESC;
+  notes: "Trap: match city and state together; other states also have an Austin."
+
+- id: q013
+  question: "Among companies with at least 100 certified H-1B LCAs for Software Developers in FY2024, which 10 grew the most by FY2026 in percent?"
+  sql: |
+    WITH per_year AS (
+        SELECT company,
+               count(*) FILTER (WHERE fiscal_year = 2024) AS fy2024,
+               count(*) FILTER (WHERE fiscal_year = 2026) AS fy2026
+        FROM h1b_filings
+        WHERE soc_code = '15-1252' AND fiscal_year IN (2024, 2026)
+        GROUP BY company
+    )
+    SELECT company, fy2024, fy2026,
+           round(100.0 * (fy2026 - fy2024) / fy2024, 1) AS growth_pct
+    FROM per_year
+    WHERE fy2024 >= 100
+    ORDER BY growth_pct DESC, company
+    LIMIT 10;
+  notes: "The threshold keeps tiny companies (1 -> 5 LCAs) out of the ranking."
+
+- id: q014
+  question: "How were Microsoft's certified H-1B LCAs for Software Developers in FY2026 split across wage levels?"
+  sql: |
+    SELECT pw_wage_level,
+           count(*) AS lca_count,
+           round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS share_pct
+    FROM h1b_filings
+    WHERE company = 'Microsoft' AND fiscal_year = 2026
+      AND soc_code = '15-1252' AND pw_wage_level IS NOT NULL
+    GROUP BY pw_wage_level
+    ORDER BY pw_wage_level;
+  notes: "Shares are among LCAs that have a wage level."
+
+- id: q015
+  question: "Which 10 occupations did Amazon file the most certified H-1B LCAs for in FY2026?"
+  sql: |
+    SELECT soc_code,
+           mode() WITHIN GROUP (ORDER BY soc_title) AS occupation,
+           count(*) AS lca_count
+    FROM h1b_filings
+    WHERE company = 'Amazon' AND fiscal_year = 2026
+    GROUP BY soc_code
+    ORDER BY lca_count DESC, soc_code
+    LIMIT 10;
+  notes: "Trap: one soc_code can cover several titles, so group by the code and show the most common title."
+
+- id: q016
+  question: "Among companies with at least 100 certified H-1B LCAs for Software Developers in FY2026, which 10 had the highest median yearly offered wage?"
+  sql: |
+    SELECT company,
+           count(*) AS lca_count,
+           round(percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from)::numeric, 0) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '15-1252' AND wage_flag = 'ok'
+    GROUP BY company
+    HAVING count(*) >= 100
+    ORDER BY median_wage DESC, company
+    LIMIT 10;
+
+- id: q017
+  question: "In which month of FY2026 were the most H-1B LCAs certified?"
+  sql: |
+    SELECT to_char(decision_date, 'YYYY-MM') AS month, count(*) AS lca_count
+    FROM h1b_filings
+    WHERE fiscal_year = 2026
+    GROUP BY month
+    ORDER BY lca_count DESC
+    LIMIT 1;

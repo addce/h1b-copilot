@@ -297,5 +297,311 @@
         2549
       ]
     ]
+  },
+  "q011": {
+    "columns": [
+      "company",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        2822
+      ],
+      [
+        "Meta",
+        884
+      ],
+      [
+        "Walmart",
+        310
+      ],
+      [
+        "Microsoft",
+        308
+      ],
+      [
+        "Deloitte",
+        306
+      ],
+      [
+        "ByteDance",
+        173
+      ],
+      [
+        "Tt Commerce And Global Services",
+        95
+      ],
+      [
+        "Apple",
+        94
+      ],
+      [
+        "Doordash",
+        88
+      ],
+      [
+        "Stripe",
+        80
+      ]
+    ]
+  },
+  "q012": {
+    "columns": [
+      "worksite_city",
+      "lca_count",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "San Francisco",
+        4236,
+        202056
+      ],
+      [
+        "New York",
+        6235,
+        180000
+      ],
+      [
+        "Seattle",
+        8084,
+        171300
+      ],
+      [
+        "Austin",
+        4482,
+        143000
+      ]
+    ]
+  },
+  "q013": {
+    "columns": [
+      "company",
+      "fy2024",
+      "fy2026",
+      "growth_pct"
+    ],
+    "rows": [
+      [
+        "NVIDIA",
+        460,
+        1215,
+        164.1
+      ],
+      [
+        "Waymo",
+        110,
+        252,
+        129.1
+      ],
+      [
+        "Capital One",
+        274,
+        613,
+        123.7
+      ],
+      [
+        "Citi",
+        292,
+        639,
+        118.8
+      ],
+      [
+        "Accenture",
+        122,
+        264,
+        116.4
+      ],
+      [
+        "Deloitte",
+        1184,
+        2385,
+        101.4
+      ],
+      [
+        "Apple",
+        1478,
+        2704,
+        82.9
+      ],
+      [
+        "Infinite Computer Solutions",
+        100,
+        182,
+        82
+      ],
+      [
+        "Cisco",
+        382,
+        663,
+        73.6
+      ],
+      [
+        "General Motors",
+        196,
+        329,
+        67.9
+      ]
+    ]
+  },
+  "q014": {
+    "columns": [
+      "pw_wage_level",
+      "lca_count",
+      "share_pct"
+    ],
+    "rows": [
+      [
+        1,
+        308,
+        8.7
+      ],
+      [
+        2,
+        1530,
+        43
+      ],
+      [
+        3,
+        1261,
+        35.5
+      ],
+      [
+        4,
+        457,
+        12.9
+      ]
+    ]
+  },
+  "q015": {
+    "columns": [
+      "soc_code",
+      "occupation",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "15-1252",
+        "Software Developers",
+        12972
+      ],
+      [
+        "15-2051",
+        "Business Intelligence Analysts",
+        2423
+      ],
+      [
+        "11-3021",
+        "Computer and Information Systems Managers",
+        1522
+      ],
+      [
+        "15-1221",
+        "Computer and Information Research Scientists",
+        1340
+      ],
+      [
+        "15-1299",
+        "Information Technology Project Managers",
+        1260
+      ],
+      [
+        "11-3071",
+        "Supply Chain Managers",
+        827
+      ],
+      [
+        "13-1082",
+        "Project Management Specialists",
+        500
+      ],
+      [
+        "13-2051",
+        "Financial and Investment Analysts",
+        464
+      ],
+      [
+        "15-1253",
+        "Software Quality Assurance Analysts and Testers",
+        397
+      ],
+      [
+        "17-2112",
+        "Industrial Engineers",
+        371
+      ]
+    ]
+  },
+  "q016": {
+    "columns": [
+      "company",
+      "lca_count",
+      "median_wage"
+    ],
+    "rows": [
+      [
+        "Netflix",
+        251,
+        255653
+      ],
+      [
+        "Roblox",
+        129,
+        255200
+      ],
+      [
+        "ByteDance",
+        570,
+        226819
+      ],
+      [
+        "Meta",
+        3242,
+        218402
+      ],
+      [
+        "Uber",
+        382,
+        215000
+      ],
+      [
+        "Anthropic Pbc",
+        109,
+        213512
+      ],
+      [
+        "Salesforce",
+        1162,
+        210000
+      ],
+      [
+        "Social Finance",
+        123,
+        210000
+      ],
+      [
+        "Zoox",
+        143,
+        207000
+      ],
+      [
+        "Ebay",
+        345,
+        205697
+      ]
+    ]
+  },
+  "q017": {
+    "columns": [
+      "month",
+      "lca_count"
+    ],
+    "rows": [
+      [
+        "2026-05",
+        73962
+      ]
+    ]
   }
 }
