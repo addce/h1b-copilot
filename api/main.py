@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from agent.db import run_query
 from agent.graph import build_graph, make_llm
+from api.limits import Cache, Limiter
 
 log = logging.getLogger("uvicorn.error")
 WEB_DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
@@ -37,8 +39,19 @@ class Answer(BaseModel):
     seconds: float
 
 
-def create_app(graph=None, web_dist: Path = WEB_DIST) -> FastAPI:
+def visitor(request: Request) -> str:
+    """The visitor's IP address. Cloud Run adds it as the last entry of X-Forwarded-For;
+    earlier entries come from the visitor and can be faked."""
+    forwarded = request.headers.get("x-forwarded-for")
+    return forwarded.split(",")[-1].strip() if forwarded else request.client.host
+
+
+def create_app(graph=None, web_dist: Path = WEB_DIST, limiter: Limiter | None = None) -> FastAPI:
     """The tests pass in a fake graph. Otherwise the real one is built once, at startup."""
+    # scripts/deploy.sh sets the limits for the public website. On your own computer there are none.
+    limiter = limiter or Limiter(per_hour=int(os.environ.get("ASK_LIMIT_PER_HOUR", 0)),
+                                 per_day=int(os.environ.get("ASK_LIMIT_PER_DAY", 0)))
+    cache = Cache()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -60,17 +73,23 @@ def create_app(graph=None, web_dist: Path = WEB_DIST) -> FastAPI:
     # A plain "def": FastAPI runs it in a worker thread, so one slow question does not block the others.
     @app.post("/api/ask")
     def ask(body: Question, request: Request) -> Answer:
+        if known := cache.get(body.question):
+            return known
+        if reason := limiter.refuse(visitor(request)):
+            raise HTTPException(429, reason)
         started = time.monotonic()
         try:
             state = request.app.state.graph.invoke({"question": body.question})
         except psycopg.OperationalError as e:
             log.error("database error: %s", e)
             raise HTTPException(503, "The database is not reachable.") from None
-        except Exception:  # wrong key, no quota, network. Details go to the log, never to the visitor.
+        except Exception as e:  # wrong key, no quota, network. Details go to the log, never to the visitor.
             log.exception("agent error")
+            if "RESOURCE_EXHAUSTED" in str(e):
+                raise HTTPException(503, "The AI model has reached its usage limit. Try again in a few minutes.") from None
             raise HTTPException(502, "The AI model did not answer. Please try again.") from None
         result = None if state.get("error") else state.get("result")
-        return Answer(
+        answer = Answer(
             answer=state["answer"],
             sql=state.get("sql", ""),
             columns=result["columns"] if result else [],
@@ -79,6 +98,11 @@ def create_app(graph=None, web_dist: Path = WEB_DIST) -> FastAPI:
             attempts=state["attempts"],
             seconds=round(time.monotonic() - started, 1),
         )
+        log.info("question=%r attempts=%d seconds=%.1f rows=%d", body.question, answer.attempts, answer.seconds,
+                 len(answer.rows))
+        if not state.get("error"):
+            cache.put(body.question, answer)
+        return answer
 
     # Last, so that /api/... and /docs win over files. Page and API share one address: no CORS setup needed.
     if web_dist.is_dir():

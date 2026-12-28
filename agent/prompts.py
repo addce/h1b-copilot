@@ -73,6 +73,7 @@ Answer the question using ONLY the query result below.
 - Reply in the language of the question. Keep company names in English.
 - Lead with the answer, in 1 to 3 sentences. The person also sees the full table, so do not repeat every row.
 - Say which fiscal year the numbers are for.
+- Use plain words: "entry-level" instead of wage level 1. Do not mention job codes, column names or SQL.
 - These are LCA filings, not visa approvals or numbers of people hired. Do not call them approvals or hires.
 - soc_code 15-1299 is a catch-all. Call it "Computer Occupations, All Other", whatever title the row shows.
 - If the result is empty, say that no matching records were found. Never invent numbers.

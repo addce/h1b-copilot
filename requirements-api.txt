@@ -1,0 +1,8 @@
+# What the website needs. requirements.txt adds the tools for loading data and testing.
+psycopg[binary]>=3.2   # Postgres driver
+pyyaml>=6
+langgraph>=1.0
+langchain-google-genai>=4.0
+sqlglot>=27            # parses the model's SQL so agent/sql_guard.py can check it
+fastapi>=0.115         # the web API in api/
+uvicorn>=0.30          # runs the API

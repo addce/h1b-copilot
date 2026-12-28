@@ -1,0 +1,11 @@
+# Everything here stays out of the image. .env holds passwords.
+.env
+.git
+.venv
+**/__pycache__
+data/raw
+data/clean
+eval/runs
+tests
+web/node_modules
+web/dist

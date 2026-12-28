@@ -12,7 +12,7 @@ SQL_DIR ?= /db
 
 RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
 
-.PHONY: help install db schema transform load roles load-data test golden ask score web api psql reset
+.PHONY: help install db schema transform load roles load-data test golden ask score web api psql neon-url cloud-db cloud-golden web-key docker deploy reset
 
 help:
 	@echo "make install    install Python dependencies"
@@ -24,6 +24,12 @@ help:
 	@echo "make api        start the app, then open http://localhost:8000"
 	@echo "make web        build the web page (needs Node.js)"
 	@echo "make psql       open a SQL shell"
+	@echo "make neon-url   save the hosted database address to .env"
+	@echo "make cloud-db   copy the data to the hosted database (NEON_URL in .env)"
+	@echo "make cloud-golden  run the golden questions against the hosted database"
+	@echo "make web-key    save the website's own Gemini key to .env"
+	@echo "make docker     build and run the website's container here, on http://localhost:8080"
+	@echo "make deploy     put the website online with Google Cloud Run"
 	@echo "make reset      delete the database volume (all loaded data)"
 
 install:
@@ -73,6 +79,24 @@ api:
 
 psql:
 	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+
+neon-url:
+	@bash scripts/save_neon_url.sh
+
+cloud-db:
+	@bash scripts/load_cloud.sh
+
+cloud-golden:
+	@bash scripts/check_cloud.sh
+
+web-key:
+	@bash scripts/save_web_key.sh
+
+docker:
+	@bash scripts/run_docker.sh
+
+deploy:
+	@bash scripts/deploy.sh
 
 reset:
 	docker compose down -v

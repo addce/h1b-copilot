@@ -3,6 +3,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from api.limits import Limiter
 from api.main import create_app
 
 STATE = {"answer": "Amazon filed the most.", "sql": "SELECT company FROM h1b_filings", "error": None, "attempts": 1,
@@ -66,3 +67,46 @@ def test_api_works_before_the_page_is_built(tmp_path):
     with TestClient(create_app(FakeGraph(STATE), web_dist=tmp_path / "missing")) as client:
         assert client.get("/").status_code == 404
         assert client.get("/docs").status_code == 200
+
+
+def test_repeated_question_is_answered_from_memory():
+    graph = FakeGraph(STATE)
+    with TestClient(create_app(graph, limiter=Limiter(per_hour=1))) as client:
+        for question in ("Who files most?", "  who files MOST"):
+            assert client.post("/api/ask", json={"question": question}).status_code == 200
+    assert graph.asked == ["Who files most?"]
+
+
+def test_failed_answers_are_not_remembered():
+    graph = FakeGraph({**STATE, "error": "timeout", "answer": "Sorry"})
+    with TestClient(create_app(graph)) as client:
+        for _ in range(2):
+            client.post("/api/ask", json={"question": "Who files most?"})
+    assert len(graph.asked) == 2
+
+
+def test_each_visitor_has_a_limit():
+    graph = FakeGraph(STATE)
+    with TestClient(create_app(graph, limiter=Limiter(per_hour=2))) as client:
+        def status(number, forwarded):
+            return client.post("/api/ask", json={"question": f"Question {number}"},
+                               headers={"X-Forwarded-For": forwarded}).status_code
+        assert [status(i, f"9.9.9.{i}, 1.1.1.1") for i in range(3)] == [200, 200, 429]  # a faked address does not help
+        assert status(4, "2.2.2.2") == 200
+
+
+def test_limits_reset_with_time():
+    now = [0]
+    limiter = Limiter(per_hour=1, per_day=2, clock=lambda: now[0])
+    assert limiter.refuse("a") is None
+    assert "per hour" in limiter.refuse("a")
+    assert limiter.refuse("b") is None
+    assert "for today" in limiter.refuse("c")
+    now[0] = 24 * 3600
+    assert limiter.refuse("a") is None
+
+
+def test_model_quota_has_its_own_message():
+    response = post(FakeGraph(raises=RuntimeError("429 RESOURCE_EXHAUSTED secret")))
+    assert response.status_code == 503
+    assert "usage limit" in response.text and "secret" not in response.text
