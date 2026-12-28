@@ -1,4 +1,4 @@
--- Week 1 schema: one wide, denormalized table.
+-- One wide, denormalized table.
 -- Wide tables are easier for an LLM to write correct SQL against than many joins.
 -- Safe to run more than once.
 
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS lca_cases (
     loaded_at                   timestamptz NOT NULL DEFAULT now()
 );
 
--- Column comments double as schema documentation for the text-to-SQL prompt in week 2.
+-- Column comments double as schema documentation: agent/prompts.py puts them into the prompt.
 COMMENT ON TABLE  lca_cases IS 'One row per Labor Condition Application (LCA) from the DOL OFLC public disclosure files. An LCA is filed before an H-1B petition; it is not a visa approval.';
 COMMENT ON COLUMN lca_cases.fiscal_year IS 'US federal fiscal year of the DOL decision (FY2025 = Oct 1 2024 - Sep 30 2025).';
 COMMENT ON COLUMN lca_cases.case_status IS 'certified | certified_withdrawn | denied | withdrawn. Use certified for "filed and approved by DOL".';

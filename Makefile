@@ -12,7 +12,7 @@ SQL_DIR ?= /db
 
 RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
 
-.PHONY: help install db schema transform load roles load-data test golden ask score web api psql neon-url cloud-db cloud-golden web-key docker deploy reset
+.PHONY: help install db schema transform load roles load-data test golden ask score web api psql neon-url cloud-db cloud-golden web-key docker deploy check-secrets reset
 
 help:
 	@echo "make install    install Python dependencies"
@@ -30,6 +30,7 @@ help:
 	@echo "make web-key    save the website's own Gemini key to .env"
 	@echo "make docker     build and run the website's container here, on http://localhost:8080"
 	@echo "make deploy     put the website online with Google Cloud Run"
+	@echo "make check-secrets  look for passwords in the git history"
 	@echo "make reset      delete the database volume (all loaded data)"
 
 install:
@@ -97,6 +98,9 @@ docker:
 
 deploy:
 	@bash scripts/deploy.sh
+
+check-secrets:
+	@bash scripts/check_secrets.sh
 
 reset:
 	docker compose down -v

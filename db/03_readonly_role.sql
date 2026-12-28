@@ -1,4 +1,4 @@
--- Read-only login the LLM agent will use from week 2 on.
+-- Read-only login for the LLM agent.
 -- Run with:  psql -v ro_password='...' -f db/03_readonly_role.sql
 -- Even if the model writes DROP TABLE, this role can only read, and slow queries are cut off.
 

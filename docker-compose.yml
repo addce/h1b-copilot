@@ -1,6 +1,6 @@
 services:
   db:
-    # Postgres 16 with pgvector preinstalled; you will need pgvector for RAG in week 3.
+    # Postgres 16. The pgvector image also allows semantic search later.
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-h1b}

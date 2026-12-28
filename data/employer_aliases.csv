@@ -1,6 +1,6 @@
 pattern,parent_company
 # Regex matched against employer_key (upper case, legal suffixes removed). First match wins.
-# This is a starter list: run the "top unmapped employers" query in README and keep adding rows.
+# When a large sponsor files under several names, add a row and run: make transform load
 ^(AMAZON|A2Z DEVELOPMENT CENTER)( |$),Amazon
 ^GOOGLE( |$),Google
 ^(META PLATFORMS|FACEBOOK)( |$),Meta

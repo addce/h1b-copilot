@@ -1,6 +1,5 @@
 # Golden set for the text-to-SQL agent: real questions with SQL that is known to be right.
 # Run "make golden" to execute every SQL; the real answers are saved in golden_results.json.
-# Week 1 goal: 20 questions. Week 5 grows this to 50-100.
 # Mix easy lookups, rankings, thresholds, and questions with traps
 # (company aliases, wage units, "certified" vs all statuses).
 # Grading compares result sets, not SQL text, so any correct SQL is fine.
