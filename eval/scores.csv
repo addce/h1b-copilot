@@ -5,3 +5,4 @@ time,model,passed,total,accuracy_pct,avg_seconds,tokens,note
 2026-12-28 14:39,gemini-3.5-flash-lite,60,60,100.0,1.2,137123,prompt v3 x3
 2026-12-28 14:53,gemini-3.5-flash-lite,60,60,100.0,1.1,131022,prompt v4 x3
 2026-12-28 14:54,gemini-3.5-flash-lite,57,60,95.0,0.9,128042,[heldout] first run
+2026-12-28 15:13,gemini-3.5-flash-lite,63,63,100.0,1.1,139586,prompt v5 x3

@@ -74,6 +74,18 @@ def test_empty_result_is_checked_once_then_accepted():
     assert not state["error"]
 
 
+def test_a_count_of_zero_is_also_checked():
+    # A misspelled filter value makes count(*) return one row with 0, not an empty result.
+    def run(sql):
+        return {"columns": ["n"], "rows": [[8979 if "Australian" in sql else 0]], "truncated": False}
+
+    drafts = [SQLDraft(answerable=True, sql=f"SELECT count(*) AS n FROM lca_cases WHERE visa_class = '{v}'")
+              for v in ("E-3", "E-3 Australian")]
+    state = ask(FakeLLM(*drafts), run)
+    assert state["attempts"] == 2
+    assert state["result"]["rows"] == [[8979]]
+
+
 def test_known_companies_come_from_the_alias_file():
     from agent.prompts import known_companies
 

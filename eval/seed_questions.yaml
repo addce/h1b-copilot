@@ -271,3 +271,12 @@
     GROUP BY soc_code
     ORDER BY lca_count DESC
     LIMIT 10;
+
+- id: q021
+  must_match: [lca_count]
+  question: "How many E-3 LCAs were certified in FY2026?"
+  sql: |
+    SELECT count(*) AS lca_count
+    FROM lca_cases
+    WHERE fiscal_year = 2026 AND visa_class = 'E-3 Australian' AND case_status = 'certified';
+  notes: "Was held-out question h04. The model filtered visa_class = 'E-3' and answered 0."

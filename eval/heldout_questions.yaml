@@ -30,13 +30,14 @@
     ORDER BY lca_count DESC
     LIMIT 5;
 
-- id: h04
-  must_match: [lca_count]
-  question: "How many E-3 LCAs were certified in FY2026?"
+- id: h21
+  must_match: [median_wage]
+  question: "What was the median yearly offered wage for lawyers in New York state in FY2026?"
   sql: |
-    SELECT count(*) AS lca_count
-    FROM lca_cases
-    WHERE fiscal_year = 2026 AND visa_class = 'E-3 Australian' AND case_status = 'certified';
+    SELECT round((percentile_cont(0.5) WITHIN GROUP (ORDER BY wage_annual_from))::numeric) AS median_wage
+    FROM h1b_filings
+    WHERE fiscal_year = 2026 AND soc_code = '23-1011' AND worksite_state = 'NY' AND wage_flag = 'ok';
+  notes: "Replaces h04, which moved to the seed set as q021. The prompt does not list this soc_code."
 
 - id: h05
   must_match: [california_pct]

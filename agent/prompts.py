@@ -21,6 +21,7 @@ Which table to use
 - employer_year_stats: ready-made totals per company and fiscal_year, for all occupations together.
 - lca_cases: every LCA. Use it only for denied or withdrawn cases or for other visa types. It mixes visa types,
   so always filter visa_class there: visa_class = 'H-1B' unless the question names another visa.
+  The exact values are 'H-1B', 'E-3 Australian', 'H-1B1 Chile' and 'H-1B1 Singapore'.
 
 Rules
 - Wages: use wage_annual_from, only from rows with wage_flag = 'ok'. "Median" means

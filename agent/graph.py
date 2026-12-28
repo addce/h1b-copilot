@@ -45,6 +45,12 @@ def _tokens(message) -> int:
     return (getattr(message, "usage_metadata", None) or {}).get("total_tokens", 0)
 
 
+def found_nothing(result: dict) -> bool:
+    """No rows, or one row of only 0 and NULL, which is what count(*) and median return when no LCA matches."""
+    rows = result["rows"]
+    return not rows or (len(rows) == 1 and all(value in (0, None) for value in rows[0]))
+
+
 def build_graph(llm, system_prompt=sql_system_prompt, run=run_query, with_answer=True):
     """llm and run are parameters so the tests can pass in fakes.
     with_answer=False stops after the query; scoring only needs the result table."""
@@ -79,9 +85,9 @@ def build_graph(llm, system_prompt=sql_system_prompt, run=run_query, with_answer
             return {"error": "The query took too long. Filter by fiscal_year or simplify it."}
         except psycopg.Error as e:
             return {"error": str(e).strip()}
-        if not result["rows"] and state["attempts"] == 1:
-            return {"result": result, "error": "The query returned 0 rows. Check the spelling of names, "
-                                               "cities and codes. If the query is right, send it again."}
+        if found_nothing(result) and state["attempts"] == 1:
+            return {"result": result, "error": "The query matched no LCAs. Check the spelling of names, cities, codes "
+                                               "and other filter values. If the query is right, send it again."}
         return {"result": result, "error": None}
 
     def write_answer(state: State) -> State:

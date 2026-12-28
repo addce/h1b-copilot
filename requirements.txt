@@ -7,3 +7,6 @@ psycopg[binary]>=3.2   # Postgres driver, used by eval/ and later by the agent
 langgraph>=1.0
 langchain-google-genai>=4.0
 sqlglot>=27            # parses the model's SQL so agent/sql_guard.py can check it
+fastapi>=0.115         # the web API in api/
+uvicorn>=0.30          # runs the API
+httpx>=0.27            # used by the API tests

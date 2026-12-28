@@ -12,15 +12,16 @@ SQL_DIR ?= /db
 
 RAW_FILES := $(wildcard data/raw/*.xlsx data/raw/*.csv)
 
-.PHONY: help install db schema transform load roles load-data test golden ask score psql reset
+.PHONY: help install db schema transform load roles load-data test golden ask score api psql reset
 
 help:
 	@echo "make install    install Python dependencies"
 	@echo "make load-data  start Postgres, create schema, clean data/raw/* and load it"
 	@echo "make test       run unit tests"
-	@echo "make golden     run the 20 golden questions"
+	@echo "make golden     run the golden questions"
 	@echo "make ask Q=\"...\"  ask the AI agent a question"
 	@echo "make score      grade the agent on the golden questions (SET=heldout for the unseen ones)"
+	@echo "make api        start the web API, then open http://localhost:8000/docs"
 	@echo "make psql       open a SQL shell"
 	@echo "make reset      delete the database volume (all loaded data)"
 
@@ -62,6 +63,9 @@ ask:
 
 score:
 	@$(PY) -m eval.score_agent $(if $(SET),--set $(SET)) $(if $(Q),--only $(Q)) $(if $(N),--repeat $(N)) $(if $(PROMPT),--prompt $(PROMPT)) $(if $(NOTE),--note "$(NOTE)")
+
+api:
+	$(PY) -m uvicorn api.main:app --port 8000 --reload --reload-dir api --reload-dir agent
 
 psql:
 	docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
