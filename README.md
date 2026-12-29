@@ -1,5 +1,7 @@
 # H-1B Job Copilot
 
+[![test](https://github.com/addce/h1b-copilot/actions/workflows/test.yml/badge.svg)](https://github.com/addce/h1b-copilot/actions/workflows/test.yml)
+
 Ask questions in plain English about who files H-1B paperwork, where, and at what pay.
 An AI agent turns each question into SQL, runs it on 1.68 million US Department of Labor records, and shows the answer with its source query.
 
